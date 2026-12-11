@@ -21,6 +21,13 @@ tasks:
     desc: Install
     cmd: go install
 
+  install-skill:
+    desc: Install the skill to the local system
+    cmds:
+      - mkdir -p ~/.agents/skills ~/.claude/skills
+      - ln -snf "{{.TASKFILE_DIR}}/skills/cbt-cli" ~/.agents/skills/cbt-cli
+      - ln -snf "{{.TASKFILE_DIR}}/skills/cbt-cli" ~/.claude/skills/cbt-cli
+
   test:
     desc: Test
     cmd: go test ./...

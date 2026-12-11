@@ -104,6 +104,7 @@ database/          # GORM models and operations; every invariant lives here
 internal/          # gRPC server, interceptors, OTel
 proto/             # record.proto and generated Go
 mobile/            # Flutter client
+skills/cbt-cli/    # Agent Skill describing the CLI
 google/protobuf/   # vendored well-known types, for protoc only
 ```
 
@@ -160,6 +161,13 @@ Packages are flat, files are `snake_case.go`, and each package has a
   configuration: it defaults to `$HOME/.cbt.db` and is overridden onto the
   volume in Docker.
 
+## Agent Skill
+
+`skills/cbt-cli/SKILL.md` describes the CLI for AI coding agents, including
+the journal rules (record verbatim, never interpret). Update it when a
+command, flag or output changes. `task install-skill` symlinks it into
+`~/.agents/skills` and `~/.claude/skills`.
+
 ## Output
 
 - `list` uses a **narrow** `tabwriter` table. The column widths in `output.go`
@@ -209,4 +217,5 @@ Packages are flat, files are `snake_case.go`, and each package has a
 ```
 task build      task test       task lint       task sec
 task proto      task l10n       task serve      task tag
+task install-skill
 ```

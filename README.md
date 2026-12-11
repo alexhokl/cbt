@@ -217,6 +217,12 @@ locally and everything belongs to one local user.
 Telemetry, when enabled, carries identifiers, counts and outcomes only. No part
 of a record is ever exported.
 
+## Agent skill
+
+[`skills/cbt-cli/`](skills/cbt-cli) is an Agent Skill that teaches a coding
+agent to drive the `cbt` CLI. Install it into `~/.agents/skills` and
+`~/.claude/skills` with `task install-skill`.
+
 ## Building
 
 ```
