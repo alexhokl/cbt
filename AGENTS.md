@@ -208,7 +208,17 @@ command, flag or output changes. `task install-skill` symlinks it into
   users so that every operation can be shown to be scoped, not merely
   functional.
 - CLI tests cover the pure `build*Request` helpers and the output writers
-  against a `bytes.Buffer`. No test starts a server.
+  against a `bytes.Buffer`, and run the commands end to end:
+  `startTestService(t)` (`cmd/cli_internal_test.go`) serves the server that
+  `serve` builds (`getGrpcServer`, dummy authentication) on a loopback port
+  over a database file in `t.TempDir()`, and `service.run`/`mustRun` execute
+  `rootCmd` against it, isolated from the user's configuration, with every
+  flag reset between runs. `TestWritersReportEveryWriteFailure` makes each
+  output writer fail on every write in turn; a new writer belongs in it.
+- Database tests show failures are reported, not mistaken for "not found"
+  (`closedTestDB`), and that a statement failing part way through a
+  transaction leaves every row as it was (`failStatements`, which injects a
+  failure into GORM's create, update or delete of one model).
 - Flutter tests are widget tests with `mocktail` fakes injected through the
   `service:` parameter.
 
