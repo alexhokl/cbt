@@ -234,7 +234,10 @@ class _EditRecordPageState extends State<EditRecordPage> {
   Widget _thoughtEditor(int index, AppLocalizations l10n) {
     final draft = _thoughts[index];
 
+    // Keyed by the draft, so removing a thought above this one does not hand
+    // this card's text field (and the text typed into it) to another draft.
     return Card(
+      key: ObjectKey(draft),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -291,6 +294,8 @@ class _EditRecordPageState extends State<EditRecordPage> {
   }
 
   Widget _feelingEditor(int index, AppLocalizations l10n) => FeelingDraftEditor(
+    // Keyed by the draft for the same reason as the thought cards.
+    key: ObjectKey(_feelings[index]),
     draft: _feelings[index],
     onChanged: () => setState(() {}),
     onRemove: () => setState(() => _feelings.removeAt(index)),

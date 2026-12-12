@@ -158,6 +158,9 @@ class _CompleteExperimentPageState extends State<CompleteExperimentPage> {
           Text(l10n.completeStepNewFeelings, style: textTheme.titleMedium),
           for (var index = 0; index < _newFeelings.length; index++)
             FeelingDraftEditor(
+              // Keyed by the draft, so removing one above does not hand its typed
+              // name to another draft.
+              key: ObjectKey(_newFeelings[index]),
               draft: _newFeelings[index],
               onChanged: () => setState(() {}),
               onRemove: () => setState(() => _newFeelings.removeAt(index)),

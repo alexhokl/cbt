@@ -181,6 +181,9 @@ class _EditExperimentPageState extends State<EditExperimentPage> {
             ),
             for (var index = 0; index < _feelings.length; index++)
               FeelingDraftEditor(
+                // Keyed by the draft, so removing one above does not hand its typed
+                // name to another draft.
+                key: ObjectKey(_feelings[index]),
                 draft: _feelings[index],
                 onChanged: () => setState(() {}),
                 onRemove: () => setState(() => _feelings.removeAt(index)),
