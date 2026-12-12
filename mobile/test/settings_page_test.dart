@@ -1,5 +1,10 @@
 import 'package:cbt/widgets/settings_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_helper/config.dart' as helper;
+import 'package:flutter_helper/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'challenge_page_test.dart' show wrap;
 
 void main() {
   group('BackendConfig.fromUrl', () {
@@ -38,6 +43,74 @@ void main() {
 
       expect(https.port, 8443);
       expect(http.port, 9090);
+    });
+  });
+  group('BackendConfig.load', () {
+    setUp(setUpInMemoryPrefs);
+
+    test('uses the tailnet default until an address is saved', () async {
+      final config = await BackendConfig.load();
+
+      expect(config.host, 'cbt.some-name.ts.net');
+      expect(config.port, 443);
+    });
+
+    test('builds a service for the saved address', () async {
+      await helper.BackendConfig.save('http://localhost:9090');
+
+      final service = await BackendConfig.buildService();
+      addTearDown(service.shutdown);
+
+      expect(service.host, 'localhost');
+      expect(service.port, 9090);
+      expect(service.requireSecureConnection(), isFalse);
+    });
+  });
+
+  group('SettingsPage', () {
+    testWidgets('shows the default address and saves an edit', (tester) async {
+      setUpInMemoryPrefs();
+
+      await tester.pumpWidget(wrap(const SettingsPage()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Settings'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextField, SettingsPage.defaultBackendUrl),
+        findsOneWidget,
+      );
+      // How records are stored is stated, not left to be guessed.
+      expect(
+        find.text(
+          'Records are stored on your server and are not encrypted at rest.',
+        ),
+        findsOneWidget,
+      );
+      // A local build has no commit to report.
+      expect(find.text('Version'), findsNothing);
+
+      await tester.enterText(
+        find.byType(TextField),
+        '  https://cbt.other-name.ts.net  ',
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        await helper.BackendConfig.loadUrl(defaultUrl: ''),
+        'https://cbt.other-name.ts.net',
+      );
+    });
+
+    testWidgets('shows a saved address', (tester) async {
+      setUpInMemoryPrefs({SettingsPage.backendUrlKey: 'http://localhost:8080'});
+
+      await tester.pumpWidget(wrap(const SettingsPage()));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.widgetWithText(TextField, 'http://localhost:8080'),
+        findsOneWidget,
+      );
     });
   });
 }

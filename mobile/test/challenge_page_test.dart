@@ -294,4 +294,64 @@ void main() {
     expect(find.text('could not reach the server'), findsOneWidget);
     expect(find.byType(ChallengePage), findsOneWidget);
   });
+  testWidgets('says why the biases could not be loaded', (tester) async {
+    when(() => service.listBiases())
+        .thenThrow(RecordException('bias list unavailable'));
+
+    await tester.pumpWidget(
+      wrap(ChallengePage(record: buildRecord(), service: service)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('bias list unavailable'), findsOneWidget);
+    // The record is still shown, so the challenge can be read through.
+    expect(find.text('a meeting was moved without telling me'), findsOneWidget);
+  });
+
+  testWidgets('deselecting a bias takes it off the thought', (tester) async {
+    final record = buildRecord()
+      ..thoughts.first.biases.add(
+        CognitiveBias()
+          ..id = 2
+          ..name = 'mind-reading'
+          ..isBuiltin = true,
+      )
+      ..feelings.add(
+        Feeling()
+          ..id = 5
+          ..name = 'flat',
+      );
+    when(() => service.challengeThoughtRecord(any()))
+        .thenAnswer((_) async => record);
+
+    await tester.pumpWidget(
+      wrap(ChallengePage(record: record, service: service)),
+    );
+    await tester.pumpAndSettle();
+
+    final chip = find.widgetWithText(FilterChip, 'mind-reading');
+    await tester.scrollUntilVisible(
+      chip,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    // A feeling without a first rating starts its re-rating at zero.
+    await tester.scrollUntilVisible(
+      find.text('0%'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    final captured =
+        verify(() => service.challengeThoughtRecord(captureAny()))
+                .captured
+                .single
+            as ChallengeThoughtRecordRequest;
+    expect(captured.thoughts.single.biases.names, isEmpty);
+  });
 }

@@ -1,4 +1,5 @@
 import 'package:cbt/proto/record.pb.dart';
+import 'package:cbt/services/record_service.dart';
 import 'package:cbt/widgets/edit_formulation_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,5 +105,26 @@ void main() {
     expect(captured.id, 2);
     expect(captured.beliefs, 'people move on');
     expect(captured.assumptions, 'if I get attached, it will end');
+  });
+
+  testWidgets('shows a failed save and lets it be tried again', (tester) async {
+    when(
+      () => service.createFormulation(any()),
+    ).thenThrow(RecordException('server unavailable'));
+
+    await tester.pumpWidget(wrap(EditFormulationPage(service: service)));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('formulation-0')),
+      'moved school three times',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('server unavailable'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNotNull,
+    );
   });
 }

@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:protobuf/well_known_types/google/protobuf/timestamp.pb.dart';
 
+import 'package:flutter_helper/testing.dart';
+
 import 'challenge_page_test.dart' show MockRecordService, wrap;
 
 ThoughtRecord buildRecord({
@@ -238,6 +240,266 @@ void main() {
 
     // Without beliefs, the first written column stands for the formulation.
     expect(find.text('there is no point getting to know them'), findsOneWidget);
+  });
+
+  group('every tab', () {
+    setUp(() {
+      when(
+        () => service.listThoughtRecords(
+          challenged: any(named: 'challenged'),
+          search: any(named: 'search'),
+        ),
+      ).thenAnswer((_) async => <ThoughtRecord>[]);
+      when(
+        () => service.listBehaviouralExperiments(
+          completed: any(named: 'completed'),
+          search: any(named: 'search'),
+        ),
+      ).thenAnswer((_) async => <BehaviouralExperiment>[]);
+      when(
+        () => service.listPositiveDataLogs(search: any(named: 'search')),
+      ).thenAnswer((_) async => <PositiveDataLog>[]);
+      when(
+        () => service.listFormulations(search: any(named: 'search')),
+      ).thenAnswer((_) async => <Formulation>[]);
+    });
+
+    Future<void> openTab(WidgetTester tester, String tab) async {
+      await tester.pumpWidget(wrap(RecordList(service: service)));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(tab));
+      await tester.tap(find.text(tab));
+      await tester.pumpAndSettle();
+    }
+
+    for (final (tab, empty, title) in [
+      (
+        'To challenge',
+        'Nothing waiting. Records you write appear here until you work '
+            'through them.',
+        'New thought record',
+      ),
+      (
+        'Challenged',
+        'Nothing here yet. Records appear here once you have worked through '
+            'them.',
+        'New thought record',
+      ),
+      ('Maps of worry', 'No maps of worry yet.', 'New map of worry'),
+      (
+        'Experiments',
+        'No behavioural experiments yet.',
+        'New behavioural experiment',
+      ),
+      ('Data logs', 'No positive data logs yet.', 'New positive data log'),
+      ('Formulations', 'No formulations yet.', 'New formulation'),
+    ]) {
+      testWidgets('$tab says when it is empty and creates one of its kind', (
+        tester,
+      ) async {
+        await openTab(tester, tab);
+        expect(find.text(empty), findsOneWidget);
+
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+        expect(find.text(title), findsOneWidget);
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        // The list is read again on return, so a new entry shows.
+        expect(find.text(empty), findsOneWidget);
+      });
+    }
+
+    testWidgets('shows a load failure on any tab and tries again', (
+      tester,
+    ) async {
+      var calls = 0;
+      when(
+        () => service.listFormulations(search: any(named: 'search')),
+      ).thenAnswer((_) async {
+        calls++;
+        if (calls == 1) {
+          throw RecordException('unavailable');
+        }
+        return <Formulation>[];
+      });
+
+      await openTab(tester, 'Formulations');
+      expect(find.text('Could not reach the server.'), findsOneWidget);
+      expect(find.text('unavailable'), findsOneWidget);
+
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.text('No formulations yet.'), findsOneWidget);
+    });
+
+    testWidgets('opens a map, marking one that rereads another', (
+      tester,
+    ) async {
+      final created = Timestamp.fromDateTime(DateTime.utc(2026, 9, 25));
+      when(
+        () => service.listMapsOfWorry(search: any(named: 'search')),
+      ).thenAnswer(
+        (_) async => [
+          MapOfWorry()
+            ..id = 1
+            ..event = 'first reading'
+            ..createdAt = created,
+          MapOfWorry()
+            ..id = 2
+            ..event = 'second reading'
+            ..derivedFromId = 1
+            ..createdAt = created,
+        ],
+      );
+      when(() => service.getMapOfWorry(2)).thenAnswer(
+        (_) async => GetMapOfWorryResponse()
+          ..map = (MapOfWorry()
+            ..id = 2
+            ..event = 'second reading'
+            ..createdAt = created),
+      );
+
+      await openTab(tester, 'Maps of worry');
+      expect(find.byIcon(Icons.alt_route), findsOneWidget);
+      expect(find.byIcon(Icons.account_tree_outlined), findsOneWidget);
+
+      await tester.tap(find.text('second reading'));
+      await tester.pumpAndSettle();
+      verify(() => service.getMapOfWorry(2)).called(1);
+      expect(find.text('Write an alternative reading'), findsOneWidget);
+    });
+
+    testWidgets('opens an experiment, marking one that was written up', (
+      tester,
+    ) async {
+      when(
+        () => service.listBehaviouralExperiments(
+          completed: any(named: 'completed'),
+          search: any(named: 'search'),
+        ),
+      ).thenAnswer(
+        (_) async => [
+          BehaviouralExperiment()
+            ..id = 3
+            ..plan = 'speak first in the meeting'
+            ..createdAt = Timestamp.fromDateTime(DateTime.utc(2026, 9, 25))
+            ..completedAt = Timestamp.fromDateTime(DateTime.utc(2026, 9, 27)),
+        ],
+      );
+      when(() => service.getBehaviouralExperiment(3)).thenAnswer(
+        (_) async => BehaviouralExperiment()
+          ..id = 3
+          ..plan = 'speak first in the meeting',
+      );
+
+      await openTab(tester, 'Experiments');
+      expect(find.byIcon(Icons.fact_check_outlined), findsOneWidget);
+      expect(find.textContaining('Written up on'), findsOneWidget);
+
+      await tester.tap(find.text('speak first in the meeting'));
+      await tester.pumpAndSettle();
+      verify(() => service.getBehaviouralExperiment(3)).called(1);
+    });
+
+    testWidgets('opens a data log', (tester) async {
+      when(
+        () => service.listPositiveDataLogs(search: any(named: 'search')),
+      ).thenAnswer(
+        (_) async => [
+          PositiveDataLog()
+            ..id = 4
+            ..belief = 'I am always late',
+        ],
+      );
+      when(() => service.getPositiveDataLog(4)).thenAnswer(
+        (_) async => PositiveDataLog()
+          ..id = 4
+          ..belief = 'I am always late',
+      );
+
+      await openTab(tester, 'Data logs');
+      await tester.tap(find.text('I am always late'));
+      await tester.pumpAndSettle();
+      verify(() => service.getPositiveDataLog(4)).called(1);
+      expect(find.text('Add evidence'), findsOneWidget);
+    });
+
+    testWidgets('opens a formulation', (tester) async {
+      when(
+        () => service.listFormulations(search: any(named: 'search')),
+      ).thenAnswer(
+        (_) async => [
+          Formulation()
+            ..id = 5
+            ..beliefs = 'I am unlikeable'
+            ..updatedAt = Timestamp.fromDateTime(DateTime.utc(2026, 9, 25)),
+        ],
+      );
+      when(() => service.getFormulation(5)).thenAnswer(
+        (_) async => Formulation()
+          ..id = 5
+          ..beliefs = 'I am unlikeable',
+      );
+
+      await openTab(tester, 'Formulations');
+      await tester.tap(find.text('I am unlikeable'));
+      await tester.pumpAndSettle();
+      verify(() => service.getFormulation(5)).called(1);
+    });
+
+    testWidgets('opens a record, or works through it from the list', (
+      tester,
+    ) async {
+      when(
+        () => service.listThoughtRecords(
+          challenged: any(named: 'challenged'),
+          search: any(named: 'search'),
+        ),
+      ).thenAnswer((_) async => [buildRecord(id: 6, event: 'still to do')]);
+      when(
+        () => service.getThoughtRecord(6),
+      ).thenAnswer((_) async => buildRecord(id: 6, event: 'still to do'));
+      when(() => service.listBiases()).thenAnswer((_) async => []);
+
+      await tester.pumpWidget(wrap(RecordList(service: service)));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('still to do'));
+      await tester.pumpAndSettle();
+      verify(() => service.getThoughtRecord(6)).called(1);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.psychology_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Working through record 6'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      verify(
+        () => service.listThoughtRecords(challenged: false, search: ''),
+      ).called(3);
+    });
+
+    testWidgets('opens the settings from the menu', (tester) async {
+      setUpInMemoryPrefs();
+
+      await tester.pumpWidget(wrap(RecordList(service: service)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Server address'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      verify(
+        () => service.listThoughtRecords(challenged: false, search: ''),
+      ).called(2);
+    });
   });
 
   group('strongestFeeling', () {

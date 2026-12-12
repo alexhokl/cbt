@@ -1,4 +1,5 @@
 import 'package:cbt/proto/record.pb.dart';
+import 'package:cbt/services/record_service.dart';
 import 'package:cbt/widgets/edit_data_log_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -135,5 +136,70 @@ void main() {
             as UpdatePositiveDataLogRequest;
     expect(captured.id, 4);
     expect(captured.alternativeBelief, 'I am on time for most things');
+  });
+
+  testWidgets('sends both ratings and only the evidence left on screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    when(
+      () => service.createPositiveDataLog(any()),
+    ).thenAnswer((_) async => PositiveDataLog()..id = 4);
+
+    await tester.pumpWidget(wrap(EditDataLogPage(service: service)));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('belief')), 'I am always late');
+    for (final key in ['believeBelief', 'believeAlternative']) {
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byType(Slider),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('Add evidence'));
+      await tester.pumpAndSettle();
+    }
+    await tester.enterText(find.byKey(const Key('evidence-0')), 'removed');
+    await tester.enterText(find.byKey(const Key('evidence-1')), 'kept');
+    // The third row is left blank, so it is not sent.
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
+    expect(find.text('removed'), findsNothing);
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    final captured =
+        verify(
+              () => service.createPositiveDataLog(captureAny()),
+            ).captured.single
+            as CreatePositiveDataLogRequest;
+    expect(captured.beliefPercent, 50);
+    expect(captured.alternativePercent, 50);
+    expect(captured.evidence.map((e) => e.body), ['kept']);
+  });
+
+  testWidgets('shows a failed save and lets it be tried again', (tester) async {
+    when(
+      () => service.createPositiveDataLog(any()),
+    ).thenThrow(RecordException('server unavailable'));
+
+    await tester.pumpWidget(wrap(EditDataLogPage(service: service)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('belief')), 'I am always late');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('server unavailable'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNotNull,
+    );
   });
 }
