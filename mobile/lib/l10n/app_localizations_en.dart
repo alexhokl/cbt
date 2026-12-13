@@ -330,6 +330,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challengeQuestionsTitle => 'Questions that may help';
 
   @override
+  String get challengeQuestionsIntro =>
+      'Questions to think about while you look for another way to see the thought. They are prompts only: nothing here is saved with the record.';
+
+  @override
   String get challengeSave => 'Save';
 
   @override

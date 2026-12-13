@@ -188,6 +188,43 @@ class _ChallengePageState extends State<ChallengePage> {
     );
   }
 
+  /// Shows the challenge questions in a sheet over the page. Nothing in the
+  /// sheet can be selected or written into: the questions are prompts for
+  /// the user's own answer, which goes in the field beneath the hint.
+  Future<void> _showQuestions(AppLocalizations l10n) {
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) {
+        final textTheme = Theme.of(context).textTheme;
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            children: [
+              Text(l10n.challengeQuestionsTitle, style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Text(l10n.challengeQuestionsIntro, style: textTheme.bodySmall),
+              const SizedBox(height: 16),
+              for (final question in challengeQuestions)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('•  '),
+                      Expanded(child: Text(question)),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildForm(AppLocalizations l10n) {
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -233,13 +270,17 @@ class _ChallengePageState extends State<ChallengePage> {
           l10n.challengeStepAlternative,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: 8),
-        ExpansionTile(
-          title: Text(l10n.challengeQuestionsTitle),
-          children: [
-            for (final question in challengeQuestions)
-              ListTile(dense: true, title: Text(question)),
-          ],
+        // The questions are a hint for answering the step above, not a part
+        // of the record, so they open in a sheet over the page rather than
+        // sitting in the form.
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const Key('challengeQuestions'),
+            onPressed: () => _showQuestions(l10n),
+            icon: const Icon(Icons.lightbulb_outline),
+            label: Text(l10n.challengeQuestionsTitle),
+          ),
         ),
         const SizedBox(height: 8),
         TextField(

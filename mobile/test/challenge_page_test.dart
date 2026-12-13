@@ -113,6 +113,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('alternativeView')),
       200,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.enterText(
       find.byKey(const Key('alternativeView')),
@@ -380,6 +381,55 @@ void main() {
     expect(captured.thoughts.single.biases.names, isEmpty);
   });
 
+  testWidgets('offers the challenge questions as a hint, not as part of the '
+      'form', (tester) async {
+    await tester.pumpWidget(
+      wrap(ChallengePage(record: buildRecord(), service: service)),
+    );
+    await tester.pumpAndSettle();
+
+    final hint = find.byKey(const Key('challengeQuestions'));
+    await tester.scrollUntilVisible(
+      hint,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+
+    // The questions are not laid out in the form itself.
+    expect(find.text(challengeQuestions.first), findsNothing);
+
+    await tester.tap(hint);
+    await tester.pumpAndSettle();
+
+    final sheet = find.byType(BottomSheet);
+    expect(sheet, findsOneWidget);
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.textContaining('nothing here is saved'),
+      ),
+      findsOneWidget,
+    );
+    for (final question in challengeQuestions) {
+      expect(
+        find.descendant(of: sheet, matching: find.text(question)),
+        findsOneWidget,
+        reason: question,
+      );
+    }
+    // Nothing in the sheet can be typed into.
+    expect(
+      find.descendant(of: sheet, matching: find.byType(TextField)),
+      findsNothing,
+    );
+
+    // Dismissing the sheet returns to the field the questions are for.
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
+    expect(find.byKey(const Key('alternativeView')), findsOneWidget);
+  });
+
   group('the Save button is always visible', () {
     Finder save() => find.byKey(saveButtonKey);
 
@@ -416,6 +466,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.byKey(const Key('alternativeView')),
         200,
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.showKeyboard(find.byKey(const Key('alternativeView')));
 

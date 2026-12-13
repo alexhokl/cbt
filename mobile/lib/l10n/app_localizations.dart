@@ -643,11 +643,17 @@ abstract class AppLocalizations {
   /// **'How do you feel now?'**
   String get challengeStepFeelingsNow;
 
-  /// Header of the list of challenge questions.
+  /// Label of the hint that opens the challenge questions, and title of the sheet listing them.
   ///
   /// In en, this message translates to:
   /// **'Questions that may help'**
   String get challengeQuestionsTitle;
+
+  /// Explanation at the top of the sheet of challenge questions, saying they are prompts and not part of the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions to think about while you look for another way to see the thought. They are prompts only: nothing here is saved with the record.'**
+  String get challengeQuestionsIntro;
 
   /// Button saving the challenge.
   ///
