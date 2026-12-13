@@ -47,6 +47,7 @@ func TestThoughtRecordCommandsEndToEnd(t *testing.T) {
 	out = service.mustRun(t, "update", "thought-record", "1", "--at", "3h ago", "--alternative", "a first try", "--evidence", "a first reason")
 	assertContains(t, out, "(id 1")
 	out = service.mustRun(t, "update", "thought-record", "1", "--clear-at")
+	assertContains(t, out, "(id 1")
 	stored, err := database.GetThoughtRecord(service.db, localUserID, 1)
 	if err != nil {
 		t.Fatal(err)
