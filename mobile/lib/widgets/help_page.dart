@@ -16,16 +16,22 @@ class HelpPage extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     // The headings are the labels the sections carry on the home screen, so
-    // each paragraph is found under the name the user already sees.
-    final sections = [
-      (l10n.tabToChallenge, l10n.helpToChallenge),
-      (l10n.tabChallenged, l10n.helpChallenged),
-      (l10n.tabMaps, l10n.helpMaps),
-      (l10n.tabExperiments, l10n.helpExperiments),
-      (l10n.tabDataLogs, l10n.helpDataLogs),
-      (l10n.tabFormulations, l10n.helpFormulations),
-      (l10n.helpAddTitle, l10n.helpAdd),
-      (l10n.settingsTitle, l10n.helpSettings),
+    // each paragraph is found under the name the user already sees. Each
+    // exercise has an invented example of what might be written in it; the +
+    // button and Settings have nothing to show by example.
+    final List<(String, String, String?)> sections = [
+      (l10n.tabToChallenge, l10n.helpToChallenge, l10n.helpToChallengeExample),
+      (l10n.tabChallenged, l10n.helpChallenged, l10n.helpChallengedExample),
+      (l10n.tabMaps, l10n.helpMaps, l10n.helpMapsExample),
+      (l10n.tabExperiments, l10n.helpExperiments, l10n.helpExperimentsExample),
+      (l10n.tabDataLogs, l10n.helpDataLogs, l10n.helpDataLogsExample),
+      (
+        l10n.tabFormulations,
+        l10n.helpFormulations,
+        l10n.helpFormulationsExample,
+      ),
+      (l10n.helpAddTitle, l10n.helpAdd, null),
+      (l10n.settingsTitle, l10n.helpSettings, null),
     ];
 
     return Scaffold(
@@ -35,7 +41,7 @@ class HelpPage extends StatelessWidget {
         children: [
           Text(l10n.helpIntro, style: textTheme.bodyLarge),
           const SizedBox(height: 16),
-          for (final (heading, body) in sections)
+          for (final (heading, body, example) in sections)
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -45,6 +51,12 @@ class HelpPage extends StatelessWidget {
                     Text(heading, style: textTheme.titleMedium),
                     const SizedBox(height: 8),
                     Text(body),
+                    if (example != null) ...[
+                      const SizedBox(height: 12),
+                      Text(l10n.helpExampleLabel, style: textTheme.labelMedium),
+                      const SizedBox(height: 4),
+                      Text(example, style: textTheme.bodySmall),
+                    ],
                   ],
                 ),
               ),

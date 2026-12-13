@@ -199,6 +199,48 @@ abstract class AppLocalizations {
   /// **'A formulation traces how early life experiences lead to beliefs, assumptions and rules for living, the events that set them off, and the negative thoughts and behaviours that keep the problem going. Start from whichever column you can; working backwards from the thoughts and behaviours is as valid as starting from the early experiences.'**
   String get helpFormulations;
 
+  /// Label above the example on a help card.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get helpExampleLabel;
+
+  /// Invented example of a thought record as first written. Mundane and about nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Event: a meeting was moved without anyone telling you.\nThought: \"they do not think my input matters\".\nFeeling: annoyed, 60%.'**
+  String get helpToChallengeExample;
+
+  /// Invented example of a thought record after it has been worked through.
+  ///
+  /// In en, this message translates to:
+  /// **'The same record, worked through that evening.\nBias: mind-reading.\nAnother way to look at it: \"the organiser was rushed and the update went to an old list\".\nEvidence for it: \"the invite was sent late at night\".\nStill believe the thought: 30%. Annoyed now: 25%.'**
+  String get helpChallengedExample;
+
+  /// Invented example of a map of worry.
+  ///
+  /// In en, this message translates to:
+  /// **'Event: a report comes back full of comments.\nThoughts: \"I got it all wrong\".\nWhat these thoughts mean: \"I am not good at my job\".\nPhysical sensations: tight shoulders.\nFeelings: worried, embarrassed.\nResultant behaviour: left the comments unopened until the next day.'**
+  String get helpMapsExample;
+
+  /// Invented example of a behavioural experiment, matching the README.
+  ///
+  /// In en, this message translates to:
+  /// **'Try: ask a question at the end of the team meeting.\nPredict: \"someone will think it is obvious\"; embarrassed, 70%.\nWhat actually happened: two people said they had the same question.\nLearned: the question was worth asking.\nBuild on it: ask the next one during the meeting.\nEmbarrassed, actually felt: 20%.'**
+  String get helpExperimentsExample;
+
+  /// Invented example of a positive data log, matching the README.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-critical belief: \"I am always late\", 70%.\nAlternative belief: \"I am on time for most things\", 30%.\nEvidence: arrived early for the dentist; caught the first train on Monday.\nRated again a week later: 55% and 45%.'**
+  String get helpDataLogsExample;
+
+  /// Invented example of a formulation, matching the README.
+  ///
+  /// In en, this message translates to:
+  /// **'Early life experiences: moved school three times as a child.\nBeliefs: \"people move on\".\nAssumptions: \"if I get attached, it will end\".\nRules for living: \"keep new colleagues at arm\'s length\".\nEvents: invited to a team lunch.\nThoughts: \"there is no point getting to know them\".\nBehaviours: eats at the desk.'**
+  String get helpFormulationsExample;
+
   /// Heading of the help paragraph about the + button.
   ///
   /// In en, this message translates to:

@@ -70,6 +70,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'A formulation traces how early life experiences lead to beliefs, assumptions and rules for living, the events that set them off, and the negative thoughts and behaviours that keep the problem going. Start from whichever column you can; working backwards from the thoughts and behaviours is as valid as starting from the early experiences.';
 
   @override
+  String get helpExampleLabel => 'Example';
+
+  @override
+  String get helpToChallengeExample =>
+      'Event: a meeting was moved without anyone telling you.\nThought: \"they do not think my input matters\".\nFeeling: annoyed, 60%.';
+
+  @override
+  String get helpChallengedExample =>
+      'The same record, worked through that evening.\nBias: mind-reading.\nAnother way to look at it: \"the organiser was rushed and the update went to an old list\".\nEvidence for it: \"the invite was sent late at night\".\nStill believe the thought: 30%. Annoyed now: 25%.';
+
+  @override
+  String get helpMapsExample =>
+      'Event: a report comes back full of comments.\nThoughts: \"I got it all wrong\".\nWhat these thoughts mean: \"I am not good at my job\".\nPhysical sensations: tight shoulders.\nFeelings: worried, embarrassed.\nResultant behaviour: left the comments unopened until the next day.';
+
+  @override
+  String get helpExperimentsExample =>
+      'Try: ask a question at the end of the team meeting.\nPredict: \"someone will think it is obvious\"; embarrassed, 70%.\nWhat actually happened: two people said they had the same question.\nLearned: the question was worth asking.\nBuild on it: ask the next one during the meeting.\nEmbarrassed, actually felt: 20%.';
+
+  @override
+  String get helpDataLogsExample =>
+      'Self-critical belief: \"I am always late\", 70%.\nAlternative belief: \"I am on time for most things\", 30%.\nEvidence: arrived early for the dentist; caught the first train on Monday.\nRated again a week later: 55% and 45%.';
+
+  @override
+  String get helpFormulationsExample =>
+      'Early life experiences: moved school three times as a child.\nBeliefs: \"people move on\".\nAssumptions: \"if I get attached, it will end\".\nRules for living: \"keep new colleagues at arm\'s length\".\nEvents: invited to a team lunch.\nThoughts: \"there is no point getting to know them\".\nBehaviours: eats at the desk.';
+
+  @override
   String get helpAddTitle => 'New entries';
 
   @override
