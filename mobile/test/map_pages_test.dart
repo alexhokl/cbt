@@ -2,7 +2,7 @@ import 'package:cbt/proto/record.pb.dart';
 import 'package:cbt/services/record_service.dart';
 import 'package:cbt/widgets/edit_map_page.dart';
 import 'package:cbt/widgets/map_detail_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:protobuf/well_known_types/google/protobuf/timestamp.pb.dart';
