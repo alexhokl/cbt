@@ -54,6 +54,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'Thought records you have worked through, with the ratings from the time shown beside the later ones.';
 
   @override
+  String get helpBiasesTitle => 'Cognitive biases';
+
+  @override
+  String get helpBiasesIntro =>
+      'When you work through a thought, you can name the biases in it. These are the nine standard ones; any you add yourself appear beside them.';
+
+  @override
+  String get biasGeneralisingTheSpecific =>
+      'Treating one event as a rule for everything, often in words such as \"always\", \"never\", \"everybody\" or \"nobody\".';
+
+  @override
+  String get biasMindReading =>
+      'Concluding what someone else thinks or feels, usually about you, without evidence that they do.';
+
+  @override
+  String get biasMagnificationAndFiltering =>
+      'Enlarging what went wrong while screening out what went well.';
+
+  @override
+  String get biasPolarisedThinking =>
+      'Seeing things in all-or-nothing terms, with no middle ground between success and failure.';
+
+  @override
+  String get biasCatastrophising =>
+      'Following a \"what if\" to the worst outcome, and assuming it could not be coped with.';
+
+  @override
+  String get biasPersonalisation =>
+      'Taking what other people say or do as being about you, when it may have nothing to do with you.';
+
+  @override
+  String get biasBlaming =>
+      'Putting the responsibility for a problem, or for how you feel, wholly on other people or circumstances.';
+
+  @override
+  String get biasSelfBlame =>
+      'Holding yourself responsible for things outside your control, including how other people feel or what happens to them.';
+
+  @override
+  String get biasRigidThinking =>
+      'Holding to your view of what is right, expecting others to come round to it, and resenting it when they do not.';
+
+  @override
   String get helpMaps =>
       'A map of worry follows one event through: the thoughts it brought up, what those thoughts mean to you, the physical sensations, the feelings and the behaviour that resulted. A second map of the same event can be written as another reading of it, and the two are shown side by side.';
 

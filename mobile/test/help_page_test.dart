@@ -1,3 +1,4 @@
+import 'package:cbt/l10n/app_localizations.dart';
 import 'package:cbt/widgets/help_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -75,5 +76,51 @@ void main() {
         );
       }
     }
+  });
+
+  testWidgets('describes each of the nine builtin biases', (tester) async {
+    await tester.pumpWidget(wrap(const HelpPage()));
+    await tester.pumpAndSettle();
+
+    // The names are the fixed vocabulary of database.BuiltinBiasNames, in
+    // the same order, so the help reads exactly as the challenge chips do.
+    const names = [
+      'generalising the specific',
+      'mind-reading',
+      'magnification and filtering',
+      'polarised thinking',
+      'catastrophising',
+      'personalisation',
+      'blaming',
+      'self-blame',
+      'rigid thinking',
+    ];
+
+    final card = find.byKey(const Key('helpBiases'));
+    await tester.scrollUntilVisible(find.text('Cognitive biases'), 200);
+    expect(
+      find.descendant(of: card, matching: find.text('Cognitive biases')),
+      findsOneWidget,
+    );
+
+    final l10n = AppLocalizations.of(tester.element(find.byType(HelpPage)))!;
+    expect([for (final (name, _) in HelpPage.builtinBiases(l10n)) name], names);
+    for (final (name, description) in HelpPage.builtinBiases(l10n)) {
+      final title = find.descendant(of: card, matching: find.text(name));
+      await tester.scrollUntilVisible(title, 100);
+      expect(title, findsOneWidget, reason: name);
+      expect(
+        find.descendant(of: card, matching: find.text(description)),
+        findsOneWidget,
+        reason: name,
+      );
+    }
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.textContaining('without evidence that they do'),
+      ),
+      findsOneWidget,
+    );
   });
 }

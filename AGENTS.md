@@ -60,6 +60,10 @@ improvement.
    what a past record is read back against. They are seeded per user, and
    `RenameBias`/`DeleteBias` reject them with `ErrBiasBuiltin`. Do not make
    them editable, and do not reword them.
+   The mobile Help page (`mobile/lib/widgets/help_page.dart`) describes each
+   one in a sentence; the descriptions explain the term and are not part of
+   the vocabulary. `TestBuiltinBiasNamesMatchTheMobileHelp` fails if its
+   names drift from `BuiltinBiasNames`.
 
 4. **Test fixtures and documentation examples are invented.** Never copy an
    event, thought, feeling, bias attribution, alternative view or evidence out

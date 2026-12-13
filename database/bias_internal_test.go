@@ -2,6 +2,10 @@ package database
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
 	"testing"
 )
 
@@ -240,4 +244,24 @@ func TestBiasOperationsAreScopedToTheUser(t *testing.T) {
 			t.Errorf("expected ErrBiasNotFound but got %v", err)
 		}
 	})
+}
+
+// TestBuiltinBiasNamesMatchTheMobileHelp keeps the help page of the mobile
+// app in step with the vocabulary: it lists every builtin bias by name, in
+// the same order, beside its description.
+func TestBuiltinBiasNamesMatchTheMobileHelp(t *testing.T) {
+	source, err := os.ReadFile(filepath.Join("..", "mobile", "lib", "widgets", "help_page.dart"))
+	if err != nil {
+		t.Fatalf("failed to read the help page: %v", err)
+	}
+
+	quoted := regexp.MustCompile(`\('([a-z -]+)', l10n\.bias[A-Za-z]+\)`).FindAllStringSubmatch(string(source), -1)
+	names := make([]string, 0, len(quoted))
+	for _, match := range quoted {
+		names = append(names, match[1])
+	}
+
+	if !slices.Equal(names, BuiltinBiasNames) {
+		t.Errorf("expected the help page to describe %q in order but it lists %q", BuiltinBiasNames, names)
+	}
 }

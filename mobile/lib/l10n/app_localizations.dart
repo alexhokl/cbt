@@ -175,6 +175,72 @@ abstract class AppLocalizations {
   /// **'Thought records you have worked through, with the ratings from the time shown beside the later ones.'**
   String get helpChallenged;
 
+  /// Heading of the help card describing the builtin cognitive biases.
+  ///
+  /// In en, this message translates to:
+  /// **'Cognitive biases'**
+  String get helpBiasesTitle;
+
+  /// Introduction to the list of builtin cognitive biases on the help page.
+  ///
+  /// In en, this message translates to:
+  /// **'When you work through a thought, you can name the biases in it. These are the nine standard ones; any you add yourself appear beside them.'**
+  String get helpBiasesIntro;
+
+  /// Description of the builtin bias 'generalising the specific'.
+  ///
+  /// In en, this message translates to:
+  /// **'Treating one event as a rule for everything, often in words such as \"always\", \"never\", \"everybody\" or \"nobody\".'**
+  String get biasGeneralisingTheSpecific;
+
+  /// Description of the builtin bias 'mind-reading'.
+  ///
+  /// In en, this message translates to:
+  /// **'Concluding what someone else thinks or feels, usually about you, without evidence that they do.'**
+  String get biasMindReading;
+
+  /// Description of the builtin bias 'magnification and filtering'.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarging what went wrong while screening out what went well.'**
+  String get biasMagnificationAndFiltering;
+
+  /// Description of the builtin bias 'polarised thinking'.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing things in all-or-nothing terms, with no middle ground between success and failure.'**
+  String get biasPolarisedThinking;
+
+  /// Description of the builtin bias 'catastrophising'.
+  ///
+  /// In en, this message translates to:
+  /// **'Following a \"what if\" to the worst outcome, and assuming it could not be coped with.'**
+  String get biasCatastrophising;
+
+  /// Description of the builtin bias 'personalisation'.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking what other people say or do as being about you, when it may have nothing to do with you.'**
+  String get biasPersonalisation;
+
+  /// Description of the builtin bias 'blaming'.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting the responsibility for a problem, or for how you feel, wholly on other people or circumstances.'**
+  String get biasBlaming;
+
+  /// Description of the builtin bias 'self-blame'.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding yourself responsible for things outside your control, including how other people feel or what happens to them.'**
+  String get biasSelfBlame;
+
+  /// Description of the builtin bias 'rigid thinking'.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding to your view of what is right, expecting others to come round to it, and resenting it when they do not.'**
+  String get biasRigidThinking;
+
   /// Help text for the Maps of worry section.
   ///
   /// In en, this message translates to:
