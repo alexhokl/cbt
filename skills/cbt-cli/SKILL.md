@@ -84,6 +84,12 @@ cbt list biases
 cbt create bias "<name>"
 cbt delete bias <id>
 
+# report: the whole journal as markdown, to share with a psychologist [export]
+cbt report [--type <type>[,<type>]...] [--since <time>] [--until <time>] \
+  [--search <text>] [--output <file> | -o -] [--force]
+# types: thought-record, map-of-worry, experiment, data-log, formulation
+# (or their aliases); default all
+
 cbt version
 ```
 
@@ -116,6 +122,12 @@ cbt version
 - `list` prints a narrow table with prose truncated to fit 80 columns; use
   `get` for the full text.
 - `get` prints label and paragraph blocks; empty columns are omitted.
+- `report` writes markdown to `cbt_report_<YYYY-MM-DD>.md` (mode 0600) and
+  prints `wrote the report to <file>`; `-o -` prints the markdown instead. It
+  refuses to overwrite a file without `--force`. Records are grouped by
+  exercise, oldest first, verbatim, empty columns omitted. `--until <date>`
+  includes that day; data logs and formulations are included in full when
+  written or added to in the window.
 - There is no JSON output.
 
 ## Configuration

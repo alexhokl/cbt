@@ -141,6 +141,32 @@ The nine standard cognitive biases are seeded for you and cannot be renamed
 or deleted, so a record written a year ago still reads the same way.
 `cbt create bias` adds your own alongside them.
 
+### Sharing with your psychologist
+
+`cbt report` writes the journal to one markdown document, grouped by exercise
+and oldest first, with every column under the exercise's own wording. It adds
+no summary and draws no conclusion: what you wrote is reproduced as written.
+
+```sh
+# everything, to cbt_report_<today>.md in the current directory
+cbt report
+
+# the last month's thought records and data logs
+cbt report --type thought-record,data-log --since 30d
+
+# a period, to a named file, replacing it if it exists
+cbt report --since 2026-11-01 --until 2026-11-30 -o november.md --force
+
+# print instead of writing a file
+cbt report --type experiment --search standup -o -
+```
+
+`--since` and `--until` select records by when the event happened (when the
+record was written, if you did not say); a date given to `--until` includes
+that whole day. A positive data log or a formulation is included, in full,
+when it was written or added to in the period. An existing file is never
+overwritten without `--force`.
+
 ## Configuration
 
 `--service` (the server address), `--config`, `--insecure` and `--verbose` are
@@ -216,6 +242,10 @@ locally and everything belongs to one local user.
 
 Telemetry, when enabled, carries identifiers, counts and outcomes only. No part
 of a record is ever exported.
+
+A report written by `cbt report` is plain, unencrypted text holding every
+record it covers. It is created readable by you only (mode `0600`); how it
+reaches your psychologist is up to you.
 
 ## Agent skill
 

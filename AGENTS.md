@@ -177,6 +177,14 @@ command, flag or output changes. `task install-skill` symlinks it into
 - `get` uses a **vertical label and paragraph** layout with wrapping. Empty
   columns are omitted entirely: a record in progress should read as what has
   been written, not as a form with blanks in it.
+- `report` (`report.go`, `output_markdown.go`) writes one markdown document
+  for a psychologist: grouped by exercise, oldest first, the exercise's own
+  wording as labels, prose verbatim (escaped only where it would read as
+  markdown structure), empty columns and sections omitted. It derives nothing
+  from the records (rule 1); the counts in its contents are the only numbers
+  it adds. It uses the existing List RPCs and applies `--until` and the data
+  log / formulation date rules client side. The file is created `0600` and
+  never overwritten without `--force`.
 
 ## Flutter
 

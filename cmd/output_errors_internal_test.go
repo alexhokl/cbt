@@ -155,6 +155,15 @@ func TestWritersReportEveryWriteFailure(t *testing.T) {
 		{"experiment detail", func(w io.Writer) error { return writeBehaviouralExperimentDetail(w, sampleExperiment()) }},
 		{"data log detail", func(w io.Writer) error { return writePositiveDataLogDetail(w, sampleDataLog()) }},
 		{"formulation detail", func(w io.Writer) error { return writeFormulationDetail(w, sampleFormulation()) }},
+		{"report markdown", func(w io.Writer) error {
+			return writeReportMarkdown(w, &report{
+				thoughtRecords: []*proto.ThoughtRecord{sampleThoughtRecord()},
+				mapsOfWorry:    []*proto.MapOfWorry{sampleMapOfWorry(1, nil)},
+				experiments:    []*proto.BehaviouralExperiment{sampleExperiment()},
+				dataLogs:       []*proto.PositiveDataLog{sampleDataLog()},
+				formulations:   []*proto.Formulation{sampleFormulation()},
+			}, reportFilter{sections: []reportSection{sectionThoughtRecords}}, referenceNow)
+		}},
 	}
 
 	for _, writer := range writers {
