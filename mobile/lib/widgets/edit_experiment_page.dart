@@ -153,70 +153,70 @@ class _EditExperimentPageState extends State<EditExperimentPage> {
         label: l10n.save,
         onPressed: _saving ? null : _save,
         child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              // The fields follow the columns of the exercise, in order, so the
-              // form reads the way the method is taught.
-              _field(
-                _planController,
-                l10n.fieldPlan,
-                key: const Key('plan'),
-                error: _planError,
+          padding: const EdgeInsets.all(16),
+          children: [
+            // The fields follow the columns of the exercise, in order, so the
+            // form reads the way the method is taught.
+            _field(
+              _planController,
+              l10n.fieldPlan,
+              key: const Key('plan'),
+              error: _planError,
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.fieldExperimentWhen),
+              subtitle: Text(
+                _occurredAt == null
+                    ? l10n.fieldWhenUnset
+                    : formatDate(_occurredAt!),
               ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.fieldExperimentWhen),
-                subtitle: Text(
-                  _occurredAt == null
-                      ? l10n.fieldWhenUnset
-                      : formatDate(_occurredAt!),
-                ),
-                trailing: const Icon(Icons.calendar_today_outlined),
-                onTap: _pickDate,
+              trailing: const Icon(Icons.calendar_today_outlined),
+              onTap: _pickDate,
+            ),
+            _field(
+              _predictionController,
+              l10n.fieldPrediction,
+              key: const Key('prediction'),
+            ),
+            if (!_isEditing) ...[
+              Text(
+                l10n.fieldPredictedFeelings,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-              _field(
-                _predictionController,
-                l10n.fieldPrediction,
-                key: const Key('prediction'),
+              for (var index = 0; index < _feelings.length; index++)
+                FeelingDraftEditor(
+                  // Keyed by the draft, so removing one above does not hand its typed
+                  // name to another draft.
+                  key: ObjectKey(_feelings[index]),
+                  draft: _feelings[index],
+                  onChanged: () => setState(() {}),
+                  onRemove: () => setState(() => _feelings.removeAt(index)),
+                ),
+              TextButton.icon(
+                onPressed: () => setState(() => _feelings.add(FeelingDraft())),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addFeeling),
               ),
-              if (!_isEditing) ...[
-                Text(
-                  l10n.fieldPredictedFeelings,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                for (var index = 0; index < _feelings.length; index++)
-                  FeelingDraftEditor(
-                    // Keyed by the draft, so removing one above does not hand its typed
-                    // name to another draft.
-                    key: ObjectKey(_feelings[index]),
-                    draft: _feelings[index],
-                    onChanged: () => setState(() {}),
-                    onRemove: () => setState(() => _feelings.removeAt(index)),
-                  ),
-                TextButton.icon(
-                  onPressed: () => setState(() => _feelings.add(FeelingDraft())),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.addFeeling),
-                ),
-              ],
-              if (_isEditing) ...[
-                _field(
-                  _outcomeController,
-                  l10n.fieldOutcome,
-                  key: const Key('outcome'),
-                ),
-                _field(
-                  _learnedController,
-                  l10n.fieldLearned,
-                  key: const Key('learned'),
-                ),
-                _field(
-                  _buildOnController,
-                  l10n.fieldBuildOn,
-                  key: const Key('buildOn'),
-                ),
-              ],
             ],
+            if (_isEditing) ...[
+              _field(
+                _outcomeController,
+                l10n.fieldOutcome,
+                key: const Key('outcome'),
+              ),
+              _field(
+                _learnedController,
+                l10n.fieldLearned,
+                key: const Key('learned'),
+              ),
+              _field(
+                _buildOnController,
+                l10n.fieldBuildOn,
+                key: const Key('buildOn'),
+              ),
+            ],
+          ],
         ),
       ),
     );

@@ -17,10 +17,10 @@ class FakeChallengeRequest extends Fake
 /// Wraps a page in the localisations and theme it expects, so a test does not
 /// have to build a whole app.
 Widget wrap(Widget child) => MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: child,
-    );
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 ThoughtRecord buildRecord() {
   return ThoughtRecord()
@@ -78,8 +78,9 @@ void main() {
     );
   });
 
-  testWidgets('offers the bias vocabulary against each thought',
-      (tester) async {
+  testWidgets('offers the bias vocabulary against each thought', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
     );
@@ -91,10 +92,12 @@ void main() {
     expect(find.widgetWithText(FilterChip, 'mind-reading'), findsOneWidget);
   });
 
-  testWidgets('sends the alternative view, biases and re-ratings',
-      (tester) async {
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => buildRecord());
+  testWidgets('sends the alternative view, biases and re-ratings', (
+    tester,
+  ) async {
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => buildRecord());
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -140,9 +143,11 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final captured = verify(
-      () => service.challengeThoughtRecord(captureAny()),
-    ).captured.single as ChallengeThoughtRecordRequest;
+    final captured =
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
+            as ChallengeThoughtRecordRequest;
 
     expect(captured.id, 3);
     expect(
@@ -160,8 +165,9 @@ void main() {
   });
 
   testWidgets('starts a re-rating at the original rating', (tester) async {
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => buildRecord());
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => buildRecord());
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -171,9 +177,11 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final captured = verify(
-      () => service.challengeThoughtRecord(captureAny()),
-    ).captured.single as ChallengeThoughtRecordRequest;
+    final captured =
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
+            as ChallengeThoughtRecordRequest;
 
     // An untouched slider must record "unchanged" rather than silently
     // dropping the feeling to zero, which would read as a resolved record.
@@ -191,8 +199,9 @@ void main() {
           ..name = 'mind-reading'
           ..isBuiltin = true,
       );
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => record);
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => record);
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: record, service: service)),
@@ -202,19 +211,23 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final captured = verify(
-      () => service.challengeThoughtRecord(captureAny()),
-    ).captured.single as ChallengeThoughtRecordRequest;
+    final captured =
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
+            as ChallengeThoughtRecordRequest;
 
     // Re-running a challenge replaces the bias list, so anything already
     // selected has to be sent back or it would be silently dropped.
     expect(captured.thoughts.single.biases.names, contains('mind-reading'));
   });
 
-  testWidgets('sends an empty bias list when no chip is selected',
-      (tester) async {
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => buildRecord());
+  testWidgets('sends an empty bias list when no chip is selected', (
+    tester,
+  ) async {
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => buildRecord());
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -224,9 +237,11 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final captured = verify(
-      () => service.challengeThoughtRecord(captureAny()),
-    ).captured.single as ChallengeThoughtRecordRequest;
+    final captured =
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
+            as ChallengeThoughtRecordRequest;
 
     // The wrapper must be present but empty. An absent wrapper means "leave
     // the biases alone", which is the opposite instruction, and would make a
@@ -236,8 +251,9 @@ void main() {
   });
 
   testWidgets('marking a thought accurate clears its biases', (tester) async {
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => buildRecord());
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => buildRecord());
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -253,9 +269,11 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    final captured = verify(
-      () => service.challengeThoughtRecord(captureAny()),
-    ).captured.single as ChallengeThoughtRecordRequest;
+    final captured =
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
+            as ChallengeThoughtRecordRequest;
 
     // A thought is never both accurate and distorted. The screen clears the
     // selection rather than letting the server refuse a request it should not
@@ -264,8 +282,9 @@ void main() {
     expect(captured.thoughts.single.biases.names, isEmpty);
   });
 
-  testWidgets('disables the bias chips once a thought is accurate',
-      (tester) async {
+  testWidgets('disables the bias chips once a thought is accurate', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
     );
@@ -283,8 +302,9 @@ void main() {
   });
 
   testWidgets('reports a failure without leaving the page', (tester) async {
-    when(() => service.challengeThoughtRecord(any()))
-        .thenThrow(RecordException('could not reach the server'));
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenThrow(RecordException('could not reach the server'));
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -298,8 +318,9 @@ void main() {
     expect(find.byType(ChallengePage), findsOneWidget);
   });
   testWidgets('says why the biases could not be loaded', (tester) async {
-    when(() => service.listBiases())
-        .thenThrow(RecordException('bias list unavailable'));
+    when(
+      () => service.listBiases(),
+    ).thenThrow(RecordException('bias list unavailable'));
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: buildRecord(), service: service)),
@@ -324,8 +345,9 @@ void main() {
           ..id = 5
           ..name = 'flat',
       );
-    when(() => service.challengeThoughtRecord(any()))
-        .thenAnswer((_) async => record);
+    when(
+      () => service.challengeThoughtRecord(any()),
+    ).thenAnswer((_) async => record);
 
     await tester.pumpWidget(
       wrap(ChallengePage(record: record, service: service)),
@@ -351,9 +373,9 @@ void main() {
     await tester.pumpAndSettle();
 
     final captured =
-        verify(() => service.challengeThoughtRecord(captureAny()))
-                .captured
-                .single
+        verify(
+              () => service.challengeThoughtRecord(captureAny()),
+            ).captured.single
             as ChallengeThoughtRecordRequest;
     expect(captured.thoughts.single.biases.names, isEmpty);
   });
@@ -383,8 +405,9 @@ void main() {
       expect(tester.getRect(save()), before);
     });
 
-    testWidgets('sits above the keyboard while an answer is typed',
-        (tester) async {
+    testWidgets('sits above the keyboard while an answer is typed', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrap(ChallengePage(record: buildRecord(), service: service)),
       );
@@ -398,8 +421,7 @@ void main() {
 
       // Simulate the keyboard taking up the bottom of the screen.
       const keyboardHeight = 300.0;
-      tester.view.viewInsets =
-          const FakeViewPadding(bottom: keyboardHeight);
+      tester.view.viewInsets = const FakeViewPadding(bottom: keyboardHeight);
       addTearDown(tester.view.resetViewInsets);
       await tester.pumpAndSettle();
 

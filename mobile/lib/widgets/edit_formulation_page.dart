@@ -145,34 +145,34 @@ class _EditFormulationPageState extends State<EditFormulationPage> {
         label: l10n.save,
         onPressed: _saving ? null : _save,
         child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Text(l10n.formulationIntro),
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(l10n.formulationIntro),
+            const SizedBox(height: 16),
+            if (_error != null) ...[
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
               const SizedBox(height: 16),
-              if (_error != null) ...[
-                Text(
-                  _error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-                const SizedBox(height: 16),
-              ],
-              // The fields follow the columns of the exercise, in order, so the
-              // form reads from the early experiences down to the behaviours.
-              for (var index = 0; index < columns.length; index++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: TextField(
-                    key: Key('formulation-$index'),
-                    controller: _controllers[index],
-                    minLines: 2,
-                    maxLines: 6,
-                    decoration: InputDecoration(
-                      labelText: columns[index].$1,
-                      border: const OutlineInputBorder(),
-                    ),
+            ],
+            // The fields follow the columns of the exercise, in order, so the
+            // form reads from the early experiences down to the behaviours.
+            for (var index = 0; index < columns.length; index++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: TextField(
+                  key: Key('formulation-$index'),
+                  controller: _controllers[index],
+                  minLines: 2,
+                  maxLines: 6,
+                  decoration: InputDecoration(
+                    labelText: columns[index].$1,
+                    border: const OutlineInputBorder(),
                   ),
                 ),
-            ],
+              ),
+          ],
         ),
       ),
     );

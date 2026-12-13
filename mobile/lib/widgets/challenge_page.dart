@@ -77,11 +77,13 @@ class _ChallengePageState extends State<ChallengePage> {
     _evidenceController.text = widget.record.evidenceForAlternative;
     _feelingsNowController.text = widget.record.feelingsNow;
     for (final thought in widget.record.thoughts) {
-      _thoughtBiases[thought.id] =
-          thought.biases.map((bias) => bias.name).toSet();
+      _thoughtBiases[thought.id] = thought.biases
+          .map((bias) => bias.name)
+          .toSet();
       _thoughtFactual[thought.id] = thought.isFactual;
-      _beliefs[thought.id] =
-          thought.hasBeliefAfter() ? thought.beliefAfter : null;
+      _beliefs[thought.id] = thought.hasBeliefAfter()
+          ? thought.beliefAfter
+          : null;
     }
     for (final feeling in widget.record.feelings) {
       _reratings[feeling.id] = feeling.hasIntensityAfter()
@@ -161,8 +163,9 @@ class _ChallengePageState extends State<ChallengePage> {
     } on RecordException catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -189,8 +192,10 @@ class _ChallengePageState extends State<ChallengePage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(l10n.challengeIntro,
-            style: Theme.of(context).textTheme.bodyMedium),
+        Text(
+          l10n.challengeIntro,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         const SizedBox(height: 16),
 
         // What was written at the time, read only.
@@ -200,8 +205,10 @@ class _ChallengePageState extends State<ChallengePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.fieldEvent,
-                    style: Theme.of(context).textTheme.labelMedium),
+                Text(
+                  l10n.fieldEvent,
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
                 const SizedBox(height: 4),
                 Text(widget.record.event),
               ],
@@ -209,22 +216,23 @@ class _ChallengePageState extends State<ChallengePage> {
           ),
         ),
 
-        if (_error != null) ...[
-          const SizedBox(height: 16),
-          Text(_error!),
-        ],
+        if (_error != null) ...[const SizedBox(height: 16), Text(_error!)],
 
         if (widget.record.thoughts.isNotEmpty) ...[
           const SizedBox(height: 24),
-          Text(l10n.challengeStepBiases,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            l10n.challengeStepBiases,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           for (final thought in widget.record.thoughts)
             _thoughtBiasPicker(thought, l10n),
         ],
 
         const SizedBox(height: 24),
-        Text(l10n.challengeStepAlternative,
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          l10n.challengeStepAlternative,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         ExpansionTile(
           title: Text(l10n.challengeQuestionsTitle),
@@ -243,8 +251,10 @@ class _ChallengePageState extends State<ChallengePage> {
         ),
 
         const SizedBox(height: 24),
-        Text(l10n.challengeStepEvidence,
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          l10n.challengeStepEvidence,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         TextField(
           key: const Key('evidence'),
@@ -256,23 +266,29 @@ class _ChallengePageState extends State<ChallengePage> {
 
         if (widget.record.thoughts.isNotEmpty) ...[
           const SizedBox(height: 24),
-          Text(l10n.challengeStepBelief,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            l10n.challengeStepBelief,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           for (final thought in widget.record.thoughts)
             _beliefRater(thought, l10n),
         ],
 
         if (widget.record.feelings.isNotEmpty) ...[
           const SizedBox(height: 24),
-          Text(l10n.challengeStepRerate,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            l10n.challengeStepRerate,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           for (final feeling in widget.record.feelings)
             _feelingRerater(feeling, l10n),
         ],
 
         const SizedBox(height: 24),
-        Text(l10n.challengeStepFeelingsNow,
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          l10n.challengeStepFeelingsNow,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         TextField(
           key: const Key('feelingsNow'),

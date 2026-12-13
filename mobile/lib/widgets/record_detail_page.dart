@@ -17,11 +17,7 @@ import 'settings_page.dart';
 /// some time after the thought was written, and adding it does not count as
 /// working the record through.
 class RecordDetailPage extends StatefulWidget {
-  const RecordDetailPage({
-    super.key,
-    required this.recordId,
-    this.service,
-  });
+  const RecordDetailPage({super.key, required this.recordId, this.service});
 
   final int recordId;
   final RecordService? service;
@@ -87,8 +83,9 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
       Navigator.of(context).pop();
     } on RecordException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -110,8 +107,9 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
       setState(() => _record = record);
     } on RecordException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -130,10 +128,8 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
               onPressed: () async {
                 await Navigator.of(context).push<void>(
                   MaterialPageRoute(
-                    builder: (_) => EditRecordPage(
-                      record: record,
-                      service: widget.service,
-                    ),
+                    builder: (_) =>
+                        EditRecordPage(record: record, service: widget.service),
                   ),
                 );
                 await _load();
@@ -153,10 +149,8 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
               onPressed: () async {
                 await Navigator.of(context).push<void>(
                   MaterialPageRoute(
-                    builder: (_) => ChallengePage(
-                      record: record,
-                      service: widget.service,
-                    ),
+                    builder: (_) =>
+                        ChallengePage(record: record, service: widget.service),
                   ),
                 );
                 await _load();
@@ -193,7 +187,9 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
       children: [
         Text(
           record.hasChallengedAt()
-              ? l10n.challengedOn(formatDate(record.challengedAt.toDateTime().toLocal()))
+              ? l10n.challengedOn(
+                  formatDate(record.challengedAt.toDateTime().toLocal()),
+                )
               : l10n.notYetChallenged,
           style: Theme.of(context).textTheme.labelLarge,
         ),
@@ -229,9 +225,9 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
   }
 
   Widget _sectionHeader(String label) => Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 8),
-        child: Text(label, style: Theme.of(context).textTheme.titleSmall),
-      );
+    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+  );
 
   Widget _thoughtTile(NegativeThought thought, AppLocalizations l10n) {
     return Card(
@@ -263,10 +259,7 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l10n.thoughtEvidenceLabel(thought.evidence)),
-        ?judgement,
-      ],
+      children: [Text(l10n.thoughtEvidenceLabel(thought.evidence)), ?judgement],
     );
   }
 
@@ -276,10 +269,7 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
         spacing: 6,
         children: [
           for (final bias in thought.biases)
-            Chip(
-              label: Text(bias.name),
-              visualDensity: VisualDensity.compact,
-            ),
+            Chip(label: Text(bias.name), visualDensity: VisualDensity.compact),
         ],
       );
     }
@@ -333,8 +323,9 @@ class _EvidenceDialog extends StatefulWidget {
 }
 
 class _EvidenceDialogState extends State<_EvidenceDialog> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {

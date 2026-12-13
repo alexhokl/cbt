@@ -39,10 +39,12 @@ void main() {
     service = MockRecordService();
   });
 
-  testWidgets('shows nothing against a thought that has not been judged',
-      (tester) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
+  testWidgets('shows nothing against a thought that has not been judged', (
+    tester,
+  ) async {
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
 
     await tester.pumpWidget(
       wrap(RecordDetailPage(recordId: 3, service: service)),
@@ -56,8 +58,9 @@ void main() {
     expect(find.textContaining('Still believe'), findsNothing);
   });
 
-  testWidgets('shows the evidence and how much a thought is still believed',
-      (tester) async {
+  testWidgets('shows the evidence and how much a thought is still believed', (
+    tester,
+  ) async {
     final record = buildDetail()
       ..evidenceForAlternative = 'the timetable lists a signal fault'
       ..thoughts.first.beliefAfter = 40;
@@ -74,8 +77,9 @@ void main() {
   });
 
   testWidgets('marks a thought that was judged accurate', (tester) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail(isFactual: true));
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail(isFactual: true));
 
     await tester.pumpWidget(
       wrap(RecordDetailPage(recordId: 3, service: service)),
@@ -85,8 +89,9 @@ void main() {
     expect(find.text('accurate'), findsOneWidget);
   });
 
-  testWidgets('shows the biases instead when the thought was distorted',
-      (tester) async {
+  testWidgets('shows the biases instead when the thought was distorted', (
+    tester,
+  ) async {
     when(() => service.getThoughtRecord(3)).thenAnswer(
       (_) async => buildDetail(
         biases: [
@@ -123,14 +128,15 @@ void main() {
     );
   });
 
-  testWidgets('adds evidence to a thought after it was written',
-      (tester) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
+  testWidgets('adds evidence to a thought after it was written', (
+    tester,
+  ) async {
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
     when(() => service.setThoughtEvidence(7, any())).thenAnswer(
       (invocation) async => buildDetail()
-        ..thoughts.first.evidence =
-            invocation.positionalArguments[1] as String,
+        ..thoughts.first.evidence = invocation.positionalArguments[1] as String,
     );
 
     await tester.pumpWidget(
@@ -148,7 +154,8 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(
-      () => service.setThoughtEvidence(7, 'the replacement bus takes two hours'),
+      () =>
+          service.setThoughtEvidence(7, 'the replacement bus takes two hours'),
     ).called(1);
     expect(
       find.text('Evidence: the replacement bus takes two hours'),
@@ -225,8 +232,9 @@ void main() {
   });
 
   testWidgets('deletes the record once confirmed', (tester) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
     when(() => service.deleteThoughtRecord(3)).thenAnswer((_) async {});
 
     await pumpPushed(tester, RecordDetailPage(recordId: 3, service: service));
@@ -246,10 +254,12 @@ void main() {
   });
 
   testWidgets('shows why the record could not be deleted', (tester) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
-    when(() => service.deleteThoughtRecord(3))
-        .thenThrow(RecordException('permission denied'));
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
+    when(
+      () => service.deleteThoughtRecord(3),
+    ).thenThrow(RecordException('permission denied'));
 
     await tester.pumpWidget(
       wrap(RecordDetailPage(recordId: 3, service: service)),
@@ -266,10 +276,12 @@ void main() {
   testWidgets('keeps the evidence when the dialog is cancelled or fails', (
     tester,
   ) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
-    when(() => service.setThoughtEvidence(7, any()))
-        .thenThrow(RecordException('thought not found'));
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
+    when(
+      () => service.setThoughtEvidence(7, any()),
+    ).thenThrow(RecordException('thought not found'));
 
     await tester.pumpWidget(
       wrap(RecordDetailPage(recordId: 3, service: service)),
@@ -294,8 +306,9 @@ void main() {
   testWidgets('opens the edit and challenge pages, then reloads', (
     tester,
   ) async {
-    when(() => service.getThoughtRecord(3))
-        .thenAnswer((_) async => buildDetail());
+    when(
+      () => service.getThoughtRecord(3),
+    ).thenAnswer((_) async => buildDetail());
     when(() => service.listBiases()).thenAnswer((_) async => []);
 
     await tester.pumpWidget(

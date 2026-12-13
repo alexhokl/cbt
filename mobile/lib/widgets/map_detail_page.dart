@@ -84,8 +84,9 @@ class _MapDetailPageState extends State<MapDetailPage> {
       if (!mounted) return;
       // A map that has been reworked cannot be deleted while its alternatives
       // remain; the server says so and the message is shown as it is.
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -181,12 +182,11 @@ class _MapDetailPageState extends State<MapDetailPage> {
   }
 
   Widget _contrastHeader(String label) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(label, style: Theme.of(context).textTheme.labelLarge),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(label, style: Theme.of(context).textTheme.labelLarge),
+  );
 
   Widget _mapBody(MapOfWorry mapOfWorry, AppLocalizations l10n) {
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -209,8 +209,10 @@ class _MapDetailPageState extends State<MapDetailPage> {
           value: mapOfWorry.physicalSensations,
         ),
         if (mapOfWorry.feelings.isNotEmpty) ...[
-          Text(l10n.fieldFeelings,
-              style: Theme.of(context).textTheme.labelMedium),
+          Text(
+            l10n.fieldFeelings,
+            style: Theme.of(context).textTheme.labelMedium,
+          ),
           const SizedBox(height: 4),
           for (final feeling in mapOfWorry.feelings)
             Text(

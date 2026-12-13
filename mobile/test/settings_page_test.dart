@@ -29,8 +29,7 @@ void main() {
       expect(config.port, 8080);
     });
 
-    test('resolves a schemeless address to port 8080, matching local dev',
-        () {
+    test('resolves a schemeless address to port 8080, matching local dev', () {
       final config = BackendConfig.fromUrl('localhost');
 
       expect(config.host, 'localhost');

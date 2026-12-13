@@ -168,63 +168,63 @@ class _EditRecordPageState extends State<EditRecordPage> {
         label: l10n.save,
         onPressed: _saving ? null : _save,
         child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              TextField(
-                controller: _eventController,
-                minLines: 3,
-                maxLines: 8,
-                autofocus: !_isEditing,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldEvent,
-                  hintText: l10n.fieldEventHint,
-                  errorText: _eventError,
-                  border: const OutlineInputBorder(),
-                ),
+          padding: const EdgeInsets.all(16),
+          children: [
+            TextField(
+              controller: _eventController,
+              minLines: 3,
+              maxLines: 8,
+              autofocus: !_isEditing,
+              decoration: InputDecoration(
+                labelText: l10n.fieldEvent,
+                hintText: l10n.fieldEventHint,
+                errorText: _eventError,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.fieldWhen),
+              subtitle: Text(
+                _occurredAt == null
+                    ? l10n.fieldWhenUnset
+                    : formatDate(_occurredAt!),
+              ),
+              trailing: const Icon(Icons.calendar_today_outlined),
+              onTap: _pickDate,
+            ),
+
+            // Thoughts and feelings are only offered on creation. Changing them
+            // afterwards is done from the detail page against the real ids, so
+            // that a re-rating can be tied to the feeling it belongs to.
+            if (!_isEditing) ...[
+              const SizedBox(height: 16),
+              Text(
+                l10n.fieldThoughts,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (var index = 0; index < _thoughts.length; index++)
+                _thoughtEditor(index, l10n),
+              TextButton.icon(
+                onPressed: () => setState(() => _thoughts.add(ThoughtDraft())),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addThought),
               ),
               const SizedBox(height: 16),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.fieldWhen),
-                subtitle: Text(
-                  _occurredAt == null
-                      ? l10n.fieldWhenUnset
-                      : formatDate(_occurredAt!),
-                ),
-                trailing: const Icon(Icons.calendar_today_outlined),
-                onTap: _pickDate,
+              Text(
+                l10n.fieldFeelings,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-
-              // Thoughts and feelings are only offered on creation. Changing them
-              // afterwards is done from the detail page against the real ids, so
-              // that a re-rating can be tied to the feeling it belongs to.
-              if (!_isEditing) ...[
-                const SizedBox(height: 16),
-                Text(
-                  l10n.fieldThoughts,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                for (var index = 0; index < _thoughts.length; index++)
-                  _thoughtEditor(index, l10n),
-                TextButton.icon(
-                  onPressed: () => setState(() => _thoughts.add(ThoughtDraft())),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.addThought),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.fieldFeelings,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                for (var index = 0; index < _feelings.length; index++)
-                  _feelingEditor(index, l10n),
-                TextButton.icon(
-                  onPressed: () => setState(() => _feelings.add(FeelingDraft())),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.addFeeling),
-                ),
-              ],
+              for (var index = 0; index < _feelings.length; index++)
+                _feelingEditor(index, l10n),
+              TextButton.icon(
+                onPressed: () => setState(() => _feelings.add(FeelingDraft())),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addFeeling),
+              ),
             ],
+          ],
         ),
       ),
     );

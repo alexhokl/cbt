@@ -141,8 +141,9 @@ class _EditMapPageState extends State<EditMapPage> {
     } on RecordException catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -160,47 +161,55 @@ class _EditMapPageState extends State<EditMapPage> {
         label: l10n.save,
         onPressed: _saving ? null : _save,
         child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              if (origin != null) ...[
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.theMapThisReworks,
-                            style: Theme.of(context).textTheme.labelMedium),
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (origin != null) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.theMapThisReworks,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      if (origin.thoughts.isNotEmpty) Text(origin.thoughts),
+                      if (origin.resultantBehaviour.isNotEmpty) ...[
                         const SizedBox(height: 8),
-                        if (origin.thoughts.isNotEmpty) Text(origin.thoughts),
-                        if (origin.resultantBehaviour.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(origin.resultantBehaviour),
-                        ],
+                        Text(origin.resultantBehaviour),
                       ],
-                    ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 16),
-              ],
-              _field(_eventController, l10n.fieldEvent,
-                  hint: l10n.fieldEventHint, error: _eventError),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.fieldWhen),
-                subtitle: Text(_occurredAt == null
-                    ? l10n.fieldWhenUnset
-                    : formatDate(_occurredAt!)),
-                trailing: const Icon(Icons.calendar_today_outlined),
-                onTap: _pickDate,
               ),
-              // The fields follow the chain the exercise traces, in order, so the
-              // form reads the way the method is taught.
-              _field(_thoughtsController, l10n.fieldThoughts),
-              _field(_meaningController, l10n.fieldMeaning),
-              _field(_sensationsController, l10n.fieldSensations),
-              _field(_behaviourController, l10n.fieldBehaviour),
+              const SizedBox(height: 16),
             ],
+            _field(
+              _eventController,
+              l10n.fieldEvent,
+              hint: l10n.fieldEventHint,
+              error: _eventError,
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.fieldWhen),
+              subtitle: Text(
+                _occurredAt == null
+                    ? l10n.fieldWhenUnset
+                    : formatDate(_occurredAt!),
+              ),
+              trailing: const Icon(Icons.calendar_today_outlined),
+              onTap: _pickDate,
+            ),
+            // The fields follow the chain the exercise traces, in order, so the
+            // form reads the way the method is taught.
+            _field(_thoughtsController, l10n.fieldThoughts),
+            _field(_meaningController, l10n.fieldMeaning),
+            _field(_sensationsController, l10n.fieldSensations),
+            _field(_behaviourController, l10n.fieldBehaviour),
+          ],
         ),
       ),
     );
@@ -211,19 +220,18 @@ class _EditMapPageState extends State<EditMapPage> {
     String label, {
     String? hint,
     String? error,
-  }) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: TextField(
-          controller: controller,
-          minLines: 2,
-          maxLines: 6,
-          decoration: InputDecoration(
-            labelText: label,
-            hintText: hint,
-            errorText: error,
-            border: const OutlineInputBorder(),
-          ),
-        ),
-      );
+  }) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: TextField(
+      controller: controller,
+      minLines: 2,
+      maxLines: 6,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        errorText: error,
+        border: const OutlineInputBorder(),
+      ),
+    ),
+  );
 }

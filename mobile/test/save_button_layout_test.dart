@@ -7,21 +7,22 @@ import 'challenge_page_test.dart' show wrap;
 void main() {
   /// A form far taller than the screen, with a text field near the bottom.
   Widget form({VoidCallback? onPressed}) => Scaffold(
-        body: SaveButtonLayout(
-          label: 'Save',
-          onPressed: onPressed,
-          child: ListView(
-            children: [
-              for (var i = 0; i < 30; i++)
-                ListTile(title: Text('a cancelled train $i')),
-              const TextField(key: Key('field')),
-            ],
-          ),
-        ),
-      );
+    body: SaveButtonLayout(
+      label: 'Save',
+      onPressed: onPressed,
+      child: ListView(
+        children: [
+          for (var i = 0; i < 30; i++)
+            ListTile(title: Text('a cancelled train $i')),
+          const TextField(key: Key('field')),
+        ],
+      ),
+    ),
+  );
 
-  testWidgets('keeps the button in place while the form scrolls',
-      (tester) async {
+  testWidgets('keeps the button in place while the form scrolls', (
+    tester,
+  ) async {
     await tester.pumpWidget(wrap(form(onPressed: () {})));
 
     final before = tester.getRect(find.byKey(saveButtonKey));
