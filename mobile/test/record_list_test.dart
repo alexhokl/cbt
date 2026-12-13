@@ -199,8 +199,8 @@ void main() {
     await tester.pumpWidget(wrap(RecordList(service: service)));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Data logs'));
-    await tester.tap(find.text('Data logs'));
+    await tester.ensureVisible(find.text('Positive data logs'));
+    await tester.tap(find.text('Positive data logs'));
     await tester.pumpAndSettle();
 
     expect(find.text('I am always late'), findsOneWidget);
@@ -274,13 +274,13 @@ void main() {
 
     for (final (tab, empty, title) in [
       (
-        'To challenge',
+        'Thoughts',
         'Nothing waiting. Records you write appear here until you work '
             'through them.',
         'New thought record',
       ),
       (
-        'Challenged',
+        'Challenged thoughts',
         'Nothing here yet. Records appear here once you have worked through '
             'them.',
         'New thought record',
@@ -291,7 +291,11 @@ void main() {
         'No behavioural experiments yet.',
         'New behavioural experiment',
       ),
-      ('Data logs', 'No positive data logs yet.', 'New positive data log'),
+      (
+        'Positive data logs',
+        'No positive data logs yet.',
+        'New positive data log',
+      ),
       ('Formulations', 'No formulations yet.', 'New formulation'),
     ]) {
       testWidgets('$tab says when it is empty and creates one of its kind', (
@@ -419,7 +423,7 @@ void main() {
           ..belief = 'I am always late',
       );
 
-      await openTab(tester, 'Data logs');
+      await openTab(tester, 'Positive data logs');
       await tester.tap(find.text('I am always late'));
       await tester.pumpAndSettle();
       verify(() => service.getPositiveDataLog(4)).called(1);

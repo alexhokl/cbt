@@ -12,10 +12,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'cbt';
 
   @override
-  String get tabToChallenge => 'To challenge';
+  String get tabToChallenge => 'Thoughts';
 
   @override
-  String get tabChallenged => 'Challenged';
+  String get tabChallenged => 'Challenged thoughts';
 
   @override
   String get tabMaps => 'Maps of worry';
@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabExperiments => 'Experiments';
 
   @override
-  String get tabDataLogs => 'Data logs';
+  String get tabDataLogs => 'Positive data logs';
 
   @override
   String get tabFormulations => 'Formulations';

@@ -18,11 +18,11 @@ void main() {
     // Each heading is followed by the start of its paragraph. The list is
     // built lazily, so each one is scrolled into view first.
     const sections = {
-      'To challenge': 'Thought records you have started',
-      'Challenged': 'Thought records you have worked through',
+      'Thoughts': 'Thought records you have started',
+      'Challenged thoughts': 'Thought records you have worked through',
       'Maps of worry': 'A map of worry follows one event',
       'Experiments': 'A behavioural experiment tests a prediction',
-      'Data logs': 'A positive data log sets a self-critical belief',
+      'Positive data logs': 'A positive data log sets a self-critical belief',
       'Formulations': 'A formulation traces how early life experiences',
       'New entries': 'The + button starts a new entry',
       'Settings': 'The address of your cbt server',

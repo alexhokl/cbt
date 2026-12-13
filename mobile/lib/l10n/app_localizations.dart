@@ -100,13 +100,13 @@ abstract class AppLocalizations {
   /// Tab holding thought records that have not been challenged yet.
   ///
   /// In en, this message translates to:
-  /// **'To challenge'**
+  /// **'Thoughts'**
   String get tabToChallenge;
 
   /// Tab holding thought records that have been challenged.
   ///
   /// In en, this message translates to:
-  /// **'Challenged'**
+  /// **'Challenged thoughts'**
   String get tabChallenged;
 
   /// Tab holding maps of worry.
@@ -124,7 +124,7 @@ abstract class AppLocalizations {
   /// Tab holding positive data logs.
   ///
   /// In en, this message translates to:
-  /// **'Data logs'**
+  /// **'Positive data logs'**
   String get tabDataLogs;
 
   /// Tab holding formulations of early life experiences to thoughts and behaviours.
@@ -163,13 +163,13 @@ abstract class AppLocalizations {
   /// **'cbt is a journal for cognitive behavioural therapy exercises. It keeps what you write and shows it back to you. It does not interpret an entry, score it or offer advice.'**
   String get helpIntro;
 
-  /// Help text for the To challenge section.
+  /// Help text for the Thoughts section, the thought records not yet challenged.
   ///
   /// In en, this message translates to:
   /// **'Thought records you have started but not yet worked through. A thought record is written in two sittings. At the time, write down the event, the negative thoughts it brought up and how you felt, rating each feeling 0–100 if you can. Later, open the record and choose \"Work through this\": name the cognitive biases in each thought, consider whether there is another way to look at it and the evidence for that view, then rate again how much you believe each thought and how strongly you feel each feeling.'**
   String get helpToChallenge;
 
-  /// Help text for the Challenged section.
+  /// Help text for the Challenged thoughts section.
   ///
   /// In en, this message translates to:
   /// **'Thought records you have worked through, with the ratings from the time shown beside the later ones.'**
@@ -187,7 +187,7 @@ abstract class AppLocalizations {
   /// **'A behavioural experiment tests a prediction by trying something. Beforehand, write down what you are going to try, what you predict will happen and how you expect to feel. Afterwards, choose \"Write up how it went\": what actually happened, what you learned, how you can build on it, and how strongly each feeling was actually felt.'**
   String get helpExperiments;
 
-  /// Help text for the Data logs section.
+  /// Help text for the Positive data logs section.
   ///
   /// In en, this message translates to:
   /// **'A positive data log sets a self-critical belief beside an alternative belief, with how strongly you hold each. Add evidence that supports the alternative belief as you notice it, and rate both beliefs again whenever you come back to the log; earlier ratings are kept with their dates.'**
