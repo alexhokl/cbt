@@ -184,6 +184,9 @@ challenge screen: working through a record is something you do at night, away
 from a terminal. Set the server address in Settings; there is nothing to log
 in to.
 
+Help, in the same menu as Settings, describes what each section of the app is
+for.
+
 ## Android Device Setup
 
 ### Enable Developer Options

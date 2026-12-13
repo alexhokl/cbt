@@ -13,6 +13,7 @@ import 'edit_map_page.dart';
 import 'edit_record_page.dart';
 import 'experiment_detail_page.dart';
 import 'formulation_detail_page.dart';
+import 'help_page.dart';
 import 'map_detail_page.dart';
 import 'record_detail_page.dart';
 import 'settings_page.dart';
@@ -154,6 +155,10 @@ class RecordListState extends State<RecordList> {
                   MaterialPageRoute(builder: (_) => const SettingsPage()),
                 );
                 await load();
+              } else if (value == 'help') {
+                await Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => const HelpPage()),
+                );
               }
             },
             itemBuilder: (context) => [
@@ -161,6 +166,7 @@ class RecordListState extends State<RecordList> {
                 value: 'settings',
                 child: Text(l10n.menuSettings),
               ),
+              PopupMenuItem<String>(value: 'help', child: Text(l10n.menuHelp)),
             ],
           ),
         ],

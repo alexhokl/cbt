@@ -145,6 +145,78 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get menuSettings;
 
+  /// Overflow menu entry opening the help page.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get menuHelp;
+
+  /// Title of the help page.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
+  /// Opening paragraph of the help page.
+  ///
+  /// In en, this message translates to:
+  /// **'cbt is a journal for cognitive behavioural therapy exercises. It keeps what you write and shows it back to you. It does not interpret an entry, score it or offer advice.'**
+  String get helpIntro;
+
+  /// Help text for the To challenge section.
+  ///
+  /// In en, this message translates to:
+  /// **'Thought records you have started but not yet worked through. A thought record is written in two sittings. At the time, write down the event, the negative thoughts it brought up and how you felt, rating each feeling 0–100 if you can. Later, open the record and choose \"Work through this\": name the cognitive biases in each thought, consider whether there is another way to look at it and the evidence for that view, then rate again how much you believe each thought and how strongly you feel each feeling.'**
+  String get helpToChallenge;
+
+  /// Help text for the Challenged section.
+  ///
+  /// In en, this message translates to:
+  /// **'Thought records you have worked through, with the ratings from the time shown beside the later ones.'**
+  String get helpChallenged;
+
+  /// Help text for the Maps of worry section.
+  ///
+  /// In en, this message translates to:
+  /// **'A map of worry follows one event through: the thoughts it brought up, what those thoughts mean to you, the physical sensations, the feelings and the behaviour that resulted. A second map of the same event can be written as another reading of it, and the two are shown side by side.'**
+  String get helpMaps;
+
+  /// Help text for the Experiments section.
+  ///
+  /// In en, this message translates to:
+  /// **'A behavioural experiment tests a prediction by trying something. Beforehand, write down what you are going to try, what you predict will happen and how you expect to feel. Afterwards, choose \"Write up how it went\": what actually happened, what you learned, how you can build on it, and how strongly each feeling was actually felt.'**
+  String get helpExperiments;
+
+  /// Help text for the Data logs section.
+  ///
+  /// In en, this message translates to:
+  /// **'A positive data log sets a self-critical belief beside an alternative belief, with how strongly you hold each. Add evidence that supports the alternative belief as you notice it, and rate both beliefs again whenever you come back to the log; earlier ratings are kept with their dates.'**
+  String get helpDataLogs;
+
+  /// Help text for the Formulations section.
+  ///
+  /// In en, this message translates to:
+  /// **'A formulation traces how early life experiences lead to beliefs, assumptions and rules for living, the events that set them off, and the negative thoughts and behaviours that keep the problem going. Start from whichever column you can; working backwards from the thoughts and behaviours is as valid as starting from the early experiences.'**
+  String get helpFormulations;
+
+  /// Heading of the help paragraph about the + button.
+  ///
+  /// In en, this message translates to:
+  /// **'New entries'**
+  String get helpAddTitle;
+
+  /// Help text for the + button.
+  ///
+  /// In en, this message translates to:
+  /// **'The + button starts a new entry of the kind shown in the current section.'**
+  String get helpAdd;
+
+  /// Help text for the Settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'The address of your cbt server. Records are stored on that server, not on this device, and are not encrypted at rest.'**
+  String get helpSettings;
+
   /// Shown when there are no unchallenged records.
   ///
   /// In en, this message translates to:

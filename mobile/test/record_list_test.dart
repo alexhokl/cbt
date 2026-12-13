@@ -500,6 +500,27 @@ void main() {
         () => service.listThoughtRecords(challenged: false, search: ''),
       ).called(2);
     });
+
+    testWidgets('opens the help from the menu', (tester) async {
+      await tester.pumpWidget(wrap(RecordList(service: service)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Help'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('journal for cognitive behavioural therapy'),
+        findsOneWidget,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      // Nothing on the help page changes the records, so they are not
+      // fetched again on the way back.
+      verify(
+        () => service.listThoughtRecords(challenged: false, search: ''),
+      ).called(1);
+    });
   });
 
   group('strongestFeeling', () {
