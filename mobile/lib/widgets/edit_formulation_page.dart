@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../proto/record.pb.dart';
 import '../services/record_service.dart';
+import 'save_button_layout.dart';
 import 'settings_page.dart';
 
 /// The columns of a formulation in the order the exercise is written, each
@@ -139,41 +140,39 @@ class _EditFormulationPageState extends State<EditFormulationPage> {
       appBar: AppBar(
         title: Text(_isEditing ? l10n.editFormulation : l10n.newFormulation),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(l10n.formulationIntro),
-          const SizedBox(height: 16),
-          if (_error != null) ...[
-            Text(
-              _error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-            const SizedBox(height: 16),
-          ],
-          // The fields follow the columns of the exercise, in order, so the
-          // form reads from the early experiences down to the behaviours.
-          for (var index = 0; index < columns.length; index++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: TextField(
-                key: Key('formulation-$index'),
-                controller: _controllers[index],
-                minLines: 2,
-                maxLines: 6,
-                decoration: InputDecoration(
-                  labelText: columns[index].$1,
-                  border: const OutlineInputBorder(),
+      // The Save button stays above the keyboard; see SaveButtonLayout.
+      body: SaveButtonLayout(
+        label: l10n.save,
+        onPressed: _saving ? null : _save,
+        child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(l10n.formulationIntro),
+              const SizedBox(height: 16),
+              if (_error != null) ...[
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-              ),
-            ),
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.save),
+                const SizedBox(height: 16),
+              ],
+              // The fields follow the columns of the exercise, in order, so the
+              // form reads from the early experiences down to the behaviours.
+              for (var index = 0; index < columns.length; index++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: TextField(
+                    key: Key('formulation-$index'),
+                    controller: _controllers[index],
+                    minLines: 2,
+                    maxLines: 6,
+                    decoration: InputDecoration(
+                      labelText: columns[index].$1,
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+            ],
         ),
       ),
     );

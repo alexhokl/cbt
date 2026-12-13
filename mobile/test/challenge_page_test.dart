@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:cbt/l10n/app_localizations.dart';
 import 'package:cbt/proto/record.pb.dart';
 import 'package:cbt/services/record_service.dart';
 import 'package:cbt/widgets/challenge_page.dart';
+import 'package:cbt/widgets/save_button_layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -353,5 +356,77 @@ void main() {
                 .single
             as ChallengeThoughtRecordRequest;
     expect(captured.thoughts.single.biases.names, isEmpty);
+  });
+
+  group('the Save button is always visible', () {
+    Finder save() => find.byKey(saveButtonKey);
+
+    /// Whether the button is enabled, read from the button itself.
+    bool enabled(WidgetTester tester) =>
+        tester.widget<FilledButton>(save()).onPressed != null;
+
+    testWidgets('stays in place while the form scrolls', (tester) async {
+      await tester.pumpWidget(
+        wrap(ChallengePage(record: buildRecord(), service: service)),
+      );
+      await tester.pumpAndSettle();
+
+      final before = tester.getRect(save());
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('evidence')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(save().hitTestable(), findsOneWidget);
+      expect(tester.getRect(save()), before);
+    });
+
+    testWidgets('sits above the keyboard while an answer is typed',
+        (tester) async {
+      await tester.pumpWidget(
+        wrap(ChallengePage(record: buildRecord(), service: service)),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('alternativeView')),
+        200,
+      );
+      await tester.showKeyboard(find.byKey(const Key('alternativeView')));
+
+      // Simulate the keyboard taking up the bottom of the screen.
+      const keyboardHeight = 300.0;
+      tester.view.viewInsets =
+          const FakeViewPadding(bottom: keyboardHeight);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+
+      final screenHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      final keyboardTop =
+          screenHeight - keyboardHeight / tester.view.devicePixelRatio;
+      expect(tester.getRect(save()).bottom, lessThanOrEqualTo(keyboardTop));
+      expect(save().hitTestable(), findsOneWidget);
+      expect(enabled(tester), isTrue);
+    });
+
+    testWidgets('is shown, disabled, while the biases load', (tester) async {
+      final biases = Completer<List<CognitiveBias>>();
+      when(() => service.listBiases()).thenAnswer((_) => biases.future);
+
+      await tester.pumpWidget(
+        wrap(ChallengePage(record: buildRecord(), service: service)),
+      );
+      await tester.pump();
+
+      expect(save(), findsOneWidget);
+      expect(enabled(tester), isFalse);
+
+      biases.complete([]);
+      await tester.pumpAndSettle();
+      expect(enabled(tester), isTrue);
+    });
   });
 }

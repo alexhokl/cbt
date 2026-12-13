@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../proto/record.pb.dart';
 import '../services/record_service.dart';
+import 'save_button_layout.dart';
 import 'settings_page.dart';
 
 /// EditDataLogPage creates a positive data log, or rewords the beliefs of one
@@ -118,80 +119,78 @@ class _EditDataLogPageState extends State<EditDataLogPage> {
       appBar: AppBar(
         title: Text(_isEditing ? l10n.editDataLog : l10n.newDataLog),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // The fields follow the columns of the log, in order: each belief
-          // is followed by how strongly it is believed.
-          _field(
-            _beliefController,
-            l10n.fieldBelief,
-            key: const Key('belief'),
-            error: _beliefError,
-          ),
-          if (!_isEditing)
-            PercentSlider(
-              key: const Key('believeBelief'),
-              label: l10n.fieldBelieveBelief,
-              value: _beliefPercent,
-              onChanged: (value) => setState(() => _beliefPercent = value),
-            ),
-          _field(
-            _alternativeController,
-            l10n.fieldAlternativeBelief,
-            key: const Key('alternativeBelief'),
-          ),
-          if (!_isEditing) ...[
-            PercentSlider(
-              key: const Key('believeAlternative'),
-              label: l10n.fieldBelieveAlternative,
-              value: _alternativePercent,
-              onChanged: (value) => setState(() => _alternativePercent = value),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.fieldDataLogEvidence,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            for (var index = 0; index < _evidence.length; index++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        key: Key('evidence-$index'),
-                        controller: _evidence[index],
-                        minLines: 1,
-                        maxLines: 4,
-                        decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () =>
-                          setState(() => _evidence.removeAt(index).dispose()),
-                    ),
-                  ],
-                ),
+      // The Save button stays above the keyboard; see SaveButtonLayout.
+      body: SaveButtonLayout(
+        label: l10n.save,
+        onPressed: _saving ? null : _save,
+        child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              // The fields follow the columns of the log, in order: each belief
+              // is followed by how strongly it is believed.
+              _field(
+                _beliefController,
+                l10n.fieldBelief,
+                key: const Key('belief'),
+                error: _beliefError,
               ),
-            TextButton.icon(
-              onPressed: () =>
-                  setState(() => _evidence.add(TextEditingController())),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addEvidence),
-            ),
-          ],
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.save),
+              if (!_isEditing)
+                PercentSlider(
+                  key: const Key('believeBelief'),
+                  label: l10n.fieldBelieveBelief,
+                  value: _beliefPercent,
+                  onChanged: (value) => setState(() => _beliefPercent = value),
+                ),
+              _field(
+                _alternativeController,
+                l10n.fieldAlternativeBelief,
+                key: const Key('alternativeBelief'),
+              ),
+              if (!_isEditing) ...[
+                PercentSlider(
+                  key: const Key('believeAlternative'),
+                  label: l10n.fieldBelieveAlternative,
+                  value: _alternativePercent,
+                  onChanged: (value) => setState(() => _alternativePercent = value),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.fieldDataLogEvidence,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                for (var index = 0; index < _evidence.length; index++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            key: Key('evidence-$index'),
+                            controller: _evidence[index],
+                            minLines: 1,
+                            maxLines: 4,
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () =>
+                              setState(() => _evidence.removeAt(index).dispose()),
+                        ),
+                      ],
+                    ),
+                  ),
+                TextButton.icon(
+                  onPressed: () =>
+                      setState(() => _evidence.add(TextEditingController())),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.addEvidence),
+                ),
+              ],
+            ],
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../proto/record.pb.dart';
 import '../services/record_service.dart';
+import 'save_button_layout.dart';
 import 'settings_page.dart';
 
 /// The questions the source material suggests for finding an alternative
@@ -169,20 +170,18 @@ class _ChallengePageState extends State<ChallengePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    // The Save button stays above the keyboard; see SaveButtonLayout. It is
+    // shown while the biases load too, disabled, so it never appears or
+    // moves.
     return Scaffold(
       appBar: AppBar(title: Text(l10n.challengeTitle(widget.record.id))),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _buildForm(l10n),
-      bottomNavigationBar: _loading
-          ? null
-          : Padding(
-              padding: const EdgeInsets.all(16),
-              child: FilledButton(
-                onPressed: _saving ? null : _save,
-                child: Text(l10n.challengeSave),
-              ),
-            ),
+      body: SaveButtonLayout(
+        label: l10n.challengeSave,
+        onPressed: _loading || _saving ? null : _save,
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _buildForm(l10n),
+      ),
     );
   }
 

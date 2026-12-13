@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../proto/record.pb.dart';
 import '../services/record_service.dart';
 import 'edit_record_page.dart';
+import 'save_button_layout.dart';
 import 'settings_page.dart';
 
 /// CompleteExperimentPage records the second sitting of a behavioural
@@ -116,77 +117,75 @@ class _CompleteExperimentPageState extends State<CompleteExperimentPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.completeTitle(experiment.id))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(l10n.completeIntro, style: textTheme.bodyMedium),
-          const SizedBox(height: 16),
+      // The Save button stays above the keyboard; see SaveButtonLayout.
+      body: SaveButtonLayout(
+        label: l10n.save,
+        onPressed: _saving ? null : _save,
+        child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(l10n.completeIntro, style: textTheme.bodyMedium),
+              const SizedBox(height: 16),
 
-          // What was planned and predicted, read only.
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.fieldPlan, style: textTheme.labelMedium),
-                  const SizedBox(height: 4),
-                  Text(experiment.plan),
-                  if (experiment.prediction.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Text(l10n.fieldPrediction, style: textTheme.labelMedium),
-                    const SizedBox(height: 4),
-                    Text(experiment.prediction),
-                  ],
-                ],
+              // What was planned and predicted, read only.
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.fieldPlan, style: textTheme.labelMedium),
+                      const SizedBox(height: 4),
+                      Text(experiment.plan),
+                      if (experiment.prediction.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Text(l10n.fieldPrediction, style: textTheme.labelMedium),
+                        const SizedBox(height: 4),
+                        Text(experiment.prediction),
+                      ],
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
 
-          const SizedBox(height: 24),
-          Text(l10n.fieldOutcome, style: textTheme.titleMedium),
-          const SizedBox(height: 8),
-          _prose(_outcomeController, const Key('outcome')),
+              const SizedBox(height: 24),
+              Text(l10n.fieldOutcome, style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              _prose(_outcomeController, const Key('outcome')),
 
-          if (experiment.feelings.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Text(l10n.completeStepRerate, style: textTheme.titleMedium),
-            for (final feeling in experiment.feelings) _feelingRerater(feeling),
-          ],
+              if (experiment.feelings.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                Text(l10n.completeStepRerate, style: textTheme.titleMedium),
+                for (final feeling in experiment.feelings) _feelingRerater(feeling),
+              ],
 
-          const SizedBox(height: 24),
-          Text(l10n.completeStepNewFeelings, style: textTheme.titleMedium),
-          for (var index = 0; index < _newFeelings.length; index++)
-            FeelingDraftEditor(
-              // Keyed by the draft, so removing one above does not hand its typed
-              // name to another draft.
-              key: ObjectKey(_newFeelings[index]),
-              draft: _newFeelings[index],
-              onChanged: () => setState(() {}),
-              onRemove: () => setState(() => _newFeelings.removeAt(index)),
-            ),
-          TextButton.icon(
-            onPressed: () => setState(() => _newFeelings.add(FeelingDraft())),
-            icon: const Icon(Icons.add),
-            label: Text(l10n.addFeeling),
-          ),
+              const SizedBox(height: 24),
+              Text(l10n.completeStepNewFeelings, style: textTheme.titleMedium),
+              for (var index = 0; index < _newFeelings.length; index++)
+                FeelingDraftEditor(
+                  // Keyed by the draft, so removing one above does not hand its typed
+                  // name to another draft.
+                  key: ObjectKey(_newFeelings[index]),
+                  draft: _newFeelings[index],
+                  onChanged: () => setState(() {}),
+                  onRemove: () => setState(() => _newFeelings.removeAt(index)),
+                ),
+              TextButton.icon(
+                onPressed: () => setState(() => _newFeelings.add(FeelingDraft())),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addFeeling),
+              ),
 
-          const SizedBox(height: 24),
-          Text(l10n.fieldLearned, style: textTheme.titleMedium),
-          const SizedBox(height: 8),
-          _prose(_learnedController, const Key('learned')),
+              const SizedBox(height: 24),
+              Text(l10n.fieldLearned, style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              _prose(_learnedController, const Key('learned')),
 
-          const SizedBox(height: 24),
-          Text(l10n.fieldBuildOn, style: textTheme.titleMedium),
-          const SizedBox(height: 8),
-          _prose(_buildOnController, const Key('buildOn')),
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.save),
+              const SizedBox(height: 24),
+              Text(l10n.fieldBuildOn, style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              _prose(_buildOnController, const Key('buildOn')),
+            ],
         ),
       ),
     );

@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../proto/record.pb.dart';
 import '../services/record_service.dart';
 import 'feeling_suggestions.dart';
+import 'save_button_layout.dart';
 import 'settings_page.dart';
 
 /// A feeling being entered, before it is sent. It is a small mutable holder
@@ -162,70 +163,68 @@ class _EditRecordPageState extends State<EditRecordPage> {
           _isEditing ? l10n.editThoughtRecord : l10n.newThoughtRecord,
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          TextField(
-            controller: _eventController,
-            minLines: 3,
-            maxLines: 8,
-            autofocus: !_isEditing,
-            decoration: InputDecoration(
-              labelText: l10n.fieldEvent,
-              hintText: l10n.fieldEventHint,
-              errorText: _eventError,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.fieldWhen),
-            subtitle: Text(
-              _occurredAt == null
-                  ? l10n.fieldWhenUnset
-                  : formatDate(_occurredAt!),
-            ),
-            trailing: const Icon(Icons.calendar_today_outlined),
-            onTap: _pickDate,
-          ),
+      // The Save button stays above the keyboard; see SaveButtonLayout.
+      body: SaveButtonLayout(
+        label: l10n.save,
+        onPressed: _saving ? null : _save,
+        child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              TextField(
+                controller: _eventController,
+                minLines: 3,
+                maxLines: 8,
+                autofocus: !_isEditing,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldEvent,
+                  hintText: l10n.fieldEventHint,
+                  errorText: _eventError,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.fieldWhen),
+                subtitle: Text(
+                  _occurredAt == null
+                      ? l10n.fieldWhenUnset
+                      : formatDate(_occurredAt!),
+                ),
+                trailing: const Icon(Icons.calendar_today_outlined),
+                onTap: _pickDate,
+              ),
 
-          // Thoughts and feelings are only offered on creation. Changing them
-          // afterwards is done from the detail page against the real ids, so
-          // that a re-rating can be tied to the feeling it belongs to.
-          if (!_isEditing) ...[
-            const SizedBox(height: 16),
-            Text(
-              l10n.fieldThoughts,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            for (var index = 0; index < _thoughts.length; index++)
-              _thoughtEditor(index, l10n),
-            TextButton.icon(
-              onPressed: () => setState(() => _thoughts.add(ThoughtDraft())),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addThought),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.fieldFeelings,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            for (var index = 0; index < _feelings.length; index++)
-              _feelingEditor(index, l10n),
-            TextButton.icon(
-              onPressed: () => setState(() => _feelings.add(FeelingDraft())),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addFeeling),
-            ),
-          ],
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.save),
+              // Thoughts and feelings are only offered on creation. Changing them
+              // afterwards is done from the detail page against the real ids, so
+              // that a re-rating can be tied to the feeling it belongs to.
+              if (!_isEditing) ...[
+                const SizedBox(height: 16),
+                Text(
+                  l10n.fieldThoughts,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                for (var index = 0; index < _thoughts.length; index++)
+                  _thoughtEditor(index, l10n),
+                TextButton.icon(
+                  onPressed: () => setState(() => _thoughts.add(ThoughtDraft())),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.addThought),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.fieldFeelings,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                for (var index = 0; index < _feelings.length; index++)
+                  _feelingEditor(index, l10n),
+                TextButton.icon(
+                  onPressed: () => setState(() => _feelings.add(FeelingDraft())),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.addFeeling),
+                ),
+              ],
+            ],
         ),
       ),
     );
