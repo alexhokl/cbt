@@ -68,6 +68,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Build release and profile macOS apps for Apple Silicon only, instead of
+  # universal binaries. Same as `flutter config --enable-macos-arm64-only`.
+  config:
+    enable-macos-arm64-only: true
+
   # Generate AppLocalizations from lib/l10n/*.arb. Only English ships today:
   # the cognitive distortion names are technical terms taken from the source
   # material, and a half translated set of them would be worse than none. The
