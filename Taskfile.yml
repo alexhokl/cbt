@@ -70,7 +70,8 @@ tasks:
   lint:
     desc: Lint (Go and Flutter)
     cmds:
-      - golangci-lint run
+      # No limits: by default, only 3 issues with the same text are shown.
+      - golangci-lint run --max-same-issues 0 --max-issues-per-linter 0
       - cd mobile && flutter analyze
       - cd mobile && dart fix --dry-run
 
