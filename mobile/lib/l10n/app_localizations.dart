@@ -967,6 +967,30 @@ abstract class AppLocalizations {
   /// **'The address of your cbt server, reachable over your tailnet.'**
   String get settingsBackendUrlHelp;
 
+  /// Label for the choice of light or dark theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Theme choice that follows the setting of the device.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// Theme choice for light mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Theme choice for dark mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
   /// Label for the build commit.
   ///
   /// In en, this message translates to:

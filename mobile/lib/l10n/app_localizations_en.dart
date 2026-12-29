@@ -518,6 +518,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The address of your cbt server, reachable over your tailnet.';
 
   @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
   String get settingsVersion => 'Version';
 
   @override

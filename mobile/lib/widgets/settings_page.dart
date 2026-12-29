@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_helper/config.dart' as helper;
 import 'package:flutter_helper/config.dart' show BuildInfo;
+import 'package:flutter_helper/theme.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/record_service.dart';
@@ -101,6 +102,13 @@ class _SettingsPageState extends State<SettingsPage> {
               helperMaxLines: 3,
               border: const OutlineInputBorder(),
             ),
+          ),
+          const SizedBox(height: 24),
+          ThemeModeField(
+            label: l10n.settingsTheme,
+            systemLabel: l10n.settingsThemeSystem,
+            lightLabel: l10n.settingsThemeLight,
+            darkLabel: l10n.settingsThemeDark,
           ),
           const SizedBox(height: 24),
           // The storage model is stated plainly rather than left for the user

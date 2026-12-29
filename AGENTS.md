@@ -206,7 +206,7 @@ command, flag or output changes. `task install-skill` symlinks it into
   the gRPC channel and error mapping behind `RecordService`
   (`GrpcChannelHolder`, `ServiceException`), the `backend_url` setting that
   `BackendConfig` delegates to, `BuildInfo.gitCommit`, `formatDate`,
-  `confirmDialog`, the themes and the lint configuration. Fix or extend those
+  `confirmDialog`, the themes, the theme setting (`ThemeModeField`) and the lint configuration. Fix or extend those
   there rather than copying code into this app. The `mac`, `apk`, signing key
   and `tag` tasks are included from `../flutter-helper/taskfiles/flutter.yml`,
   which needs a sibling checkout of flutter-helper.
